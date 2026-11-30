@@ -76,6 +76,10 @@ Databases created with the earlier edge schema require an explicit migration bef
 
 ## Verification | 验证
 
+Selfcheck separates `checks_passed` (named database/rule checks) from `state_status` and the compatibility `healthy` flag. Empty stores return `INDETERMINATE_EMPTY_STATE` with `healthy=false`, even when checks pass. Nonempty stores with passing checks return `OBSERVED_NONEMPTY_STATE`; this is not a semantic, source-truth or continuity guarantee. CLI exit zero means checks passed, not that the store is populated. Failed opening/checks return `CHECK_FAILED` and nonzero exit.
+
+自检输出区分检查结果与被检查状态，空库不再以 `healthy=true` 表达；退出码零只代表具名检查通过，不证明已摄入、来源可信、共享持久化或系统整体健康
+
 The commands below are local verification entry points and require SQLite with FTS5. The repository currently has no GitHub Actions workflow that runs Python tests; its workflow deploys the static Pages surface. A Pages deployment is not evidence for runtime behavior, research claims, or document semantics. From the repository root, run:
 
 以下命令是本地验证入口，并要求 SQLite 支持 FTS5；仓库当前没有运行 Python 测试的 GitHub Actions 工作流；现有 workflow 只部署静态 Pages；Pages 发布不能作为 runtime、研究结论或文档语义的验证证据；在仓库根目录执行：

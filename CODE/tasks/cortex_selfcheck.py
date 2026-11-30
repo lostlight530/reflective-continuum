@@ -24,7 +24,19 @@ def selfcheck(db_path: str = ":memory:") -> dict:
     else:
         checks["initialization"] = True
         error_type = None
-    return {"observed_at": datetime.now(timezone.utc).isoformat(timespec="microseconds"), "database": str(db_path), "checks": checks, "counts": counts, "healthy": all(checks.values()), "error_type": error_type}
+    checks_passed = all(checks.values())
+    empty = counts.get("nodes") == 0 and counts.get("edges") == 0
+    state_status = (
+        "CHECK_FAILED" if not checks_passed else
+        "INDETERMINATE_EMPTY_STATE" if empty else "OBSERVED_NONEMPTY_STATE"
+    )
+    return {
+        "observed_at": datetime.now(timezone.utc).isoformat(timespec="microseconds"),
+        "database": str(db_path), "checks": checks, "counts": counts,
+        "checks_passed": checks_passed, "state_status": state_status,
+        "healthy": checks_passed and not empty, "error_type": error_type,
+        "health_scope": "named local database checks; not source truth or cross-task continuity",
+    }
 
 
 def main() -> int:
@@ -38,7 +50,8 @@ def main() -> int:
         Path(args.output).write_text(text + "\n", encoding="utf-8")
     else:
         print(text)
-    return 0 if result["healthy"] else 1
+    # Exit status reports checker execution, not a claim that the store is populated.
+    return 0 if result["checks_passed"] else 1
 
 
 if __name__ == "__main__":
