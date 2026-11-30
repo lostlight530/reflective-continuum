@@ -15,8 +15,29 @@ class TaskTests(unittest.TestCase):
 
     def test_selfcheck_uses_observed_values(self):
         result = selfcheck()
-        self.assertTrue(result["healthy"])
+        self.assertTrue(result["checks_passed"])
+        self.assertFalse(result["healthy"])
+        self.assertEqual(result["state_status"], "INDETERMINATE_EMPTY_STATE")
         self.assertEqual(result["counts"], {"nodes": 0, "edges": 0})
+
+    def test_selfcheck_reopens_named_persistent_store(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "graph.sqlite"
+            with GraphDB(path) as db:
+                db.insert_node("a", "retained evidence")
+            result = selfcheck(str(path))
+        self.assertTrue(result["checks_passed"])
+        self.assertTrue(result["healthy"])
+        self.assertEqual(result["counts"], {"nodes": 1, "edges": 0})
+        self.assertEqual(result["state_status"], "OBSERVED_NONEMPTY_STATE")
+
+    def test_selfcheck_failed_open_is_not_an_empty_success(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result = selfcheck(str(Path(directory) / "missing" / "graph.sqlite"))
+        self.assertFalse(result["checks_passed"])
+        self.assertFalse(result["healthy"])
+        self.assertEqual(result["state_status"], "CHECK_FAILED")
+        self.assertEqual(result["counts"], {})
 
     def test_audit_does_not_write_implicitly(self):
         uri = "file:reflective_audit_test?mode=memory&cache=shared"

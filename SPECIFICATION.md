@@ -11,6 +11,12 @@
 
 # Reflective Continuum Engineering Specification
 
+## Selfcheck output contract
+
+`selfcheck(database)` exposes independent `checks_passed`, `state_status`, row `counts`, and the compatibility `healthy` boolean. A passing empty database has `state_status=INDETERMINATE_EMPTY_STATE` and `healthy=false`; passing checks on a populated store produce `OBSERVED_NONEMPTY_STATE`. Failed opening/checks produce `CHECK_FAILED` and an error type. `healthy=true` is limited to passing named checks on nonempty local state, not source truth, semantic validity or cross-task persistence. CLI exit status is based on `checks_passed`, preserving successful checker execution as distinct from the observed data state.
+
+自检将检查是否通过与被检查数据状态分开，空库保持不确定，非空不自动证明来源可信、跨任务共享或系统整体健康
+
 > **Current bilingual reading note / 当前双语阅读说明（2026-11-13）**  
 > **中文**：本规范描述实际有界图状态、持久化、漂移量测与失败处理，不将意图升级为已观测能力；本文的旧结论与历史时间点均保持其原始证据边界  
 > **English**: This specification describes bounded graph state, persistence, drift metrics and failure handling, not unobserved capabilities. Original conclusions and historical cutoffs retain their own evidence limits
