@@ -1,0 +1,24 @@
+# GAS Daily cortex-selfcheck — 2026-12-02
+
+- Date: Asia/Shanghai 2026-12-02; producer Codex
+- Latest remote main: 93f977a6c70b94c4ef13d880026c45c188c5c0fb
+- Local execution: 2026-12-02T02:27:21.503318+00:00; Python3.12.16/SQLite3.53.1
+- Actual containing command exit0
+- Delivery: LOCAL_CANDIDATE_NOT_MERGED
+- Status: PARTIAL_LOCAL_FIXTURE_OBSERVATION
+
+## Actual observation
+Task reflective/gas/R2. After R1 closed its connection, reopen same temporary path: nodes2/edges1, five checks true, healthy=true for that named local store. Separate :memory: control: nodes0/edges0, five checks true but healthy=false/INDETERMINATE_EMPTY_STATE. Same date is not used to infer same store; program path is the same only for R1→named R2. No long-term persisted fixture after cleanup, no production health or semantic drift measurement.
+
+## Source identity caveat
+Ten of eleven CODE .py files match remote after LF normalization. CODE/continuum_db.py did not match exact blob comparison; its fetched remote/local line content matched through substantive final line with terminal blank framing difference in inspected text.
+Do not claim the entire local worktree is identical to current main or the full checkout was executed from that SHA.
+No implementation edit made to hide the mismatch.
+
+## Evidence hierarchy
+Acceptance is local policy/control outcome, not source correctness.
+No full unit suite, crash recovery, WAL durability, reflection loop, production rollback or external source authenticity validated.
+No rerun of the100-iteration drill today; yesterday's count not copied as new execution.
+Semantic drift NOT_COMPUTED; retained production snapshot comparability UNKNOWN.
+Earlier source-acquisition failures remain their original history.
+W49 and December stay OPEN; no D/Independent audit credit.
