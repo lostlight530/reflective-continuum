@@ -2,7 +2,8 @@
 
 - Canonical identity: reflective/gas/R2; Codex; Asia/Shanghai.
 - Source main: c04d3bf179738c0a5b678a451424bea0a5901d62.
-- Actual successful invocation: 2026-12-03T04:53:38.520194+00:00.
+- Wrapper observation start: 2026-12-03T04:53:38.520194+00:00.
+- R2 selfcheck observed_at: 2026-12-03T04:53:38.533665+00:00; the empty control recorded the same timestamp resolution.
 - Python 3.12.16; SQLite 3.53.1; containing command exit 0.
 - Status: PARTIAL_LOCAL_MEMORY_FIXTURE / FILE_PERSISTENCE_BLOCKED.
 - Delivery is a separate later PR/merge fact.
@@ -33,3 +34,13 @@ UNKNOWN: production graph correctness, persistence, independent semantic verific
 Semantic drift NOT_COMPUTED; convergence drill NOT_EXECUTED.
 W49 and December OPEN; no D or Independent credit.
 No implementation, source data, archive, dependencies, Actions or scheduler edits.
+
+## Documentary clarification — 2026-12-03
+
+- Named store URI: `file:gpt_dec03_reflective?mode=memory&cache=shared`.
+- Empty control: `:memory:`, a separate database, not an empty read of the named store.
+- Invocation order: construct `GraphDB(uri)` anchor; open a second `GraphDB(uri)`; ingest controls; close the second connection; call `selfcheck(uri)`; call `selfcheck(':memory:')`; close the anchor.
+- The anchor outlives ingestion and both checks. Closing all connections ends this in-memory fixture; it does not provide filesystem durability or cross-process continuity.
+- Actual entry point: `CODE.tasks.cortex_selfcheck.selfcheck(database)`; named output is 2 nodes / 1 edge / healthy=true, separate empty output 0 / 0 / healthy=false. Five true structural checks do not independently establish source truth.
+- Earlier header used the wrapper start as the invocation timestamp. This clarification distinguishes the recorded clock surfaces without inventing missing per-input times.
+- Source-identity limitation retained: local `CODE/continuum_db.py` blob `7177e758248597a5f56033cd0480143ed5a10de1` versus expected remote `d284ceba7313288c751762c74ce7f21bd407bcdd`; no full-worktree equivalence, file repair or new runtime execution is claimed.
