@@ -1,5 +1,7 @@
 # Independent A2 preview — reflective-continuum December month-to-date relations
 
+> Reader clarification — 2026-12-03: the preview/pending wording below describes original authoring time. The same original [A2 PR #692](https://github.com/lostlight530/reflective-continuum/pull/692) subsequently merged at 2026-12-01T05:19:25Z, merge `93f977a6c70b94c4ef13d880026c45c188c5c0fb`. Its retained post-A1 reconciliation governs the later dependency state; merge is not scientific reproduction or independent Human Review. Filename, original text and earlier execution limits are retained.
+
 - Repository: lostlight530/reflective-continuum
 - Logical and actual review date: 2026-12-01 Asia/Shanghai
 - Author: Codex, maintainer-requested Independent review; not a Native producer replay

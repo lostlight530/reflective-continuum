@@ -42,11 +42,13 @@
 ### RESEARCH/daily/2026-12-01-cortex-selfcheck.md
 - Source: [fixed predecessor blob](https://github.com/lostlight530/reflective-continuum/blob/93f977a6c70b94c4ef13d880026c45c188c5c0fb/RESEARCH/daily/2026-12-01-cortex-selfcheck.md)
 - Git blob: 9df883b005918ebc5dad0c2038438353b429e348
-- Role: governing/control/source context; not a December producer.
+- Role: dated Native R2 selfcheck observation for December 1, not a governing contract.
 - Review scope: identity, declared scope, negative outcomes and claim/execution boundaries.
-- Disposition: NO_FOLLOW_UP / retain owning authority.
+- Disposition: APPEND_RELATION / retain R2 execution/store boundaries separately from R1 ingestion.
 - Evidence limit: byte custody does not establish external truth or original execution.
 - Change: no source rewrite; later state belongs in the separate relationship candidate.
+
+- Correction — 2026-12-03: the earlier control-context classification was incorrect. This card names an existing R2 producer record; correcting its role adds no rerun, cross-day persistence or historical execution credit.
 
 ### RESEARCH/daily/2026-12-01-dehydrated-report.md
 - Source: [fixed predecessor blob](https://github.com/lostlight530/reflective-continuum/blob/93f977a6c70b94c4ef13d880026c45c188c5c0fb/RESEARCH/daily/2026-12-01-dehydrated-report.md)
