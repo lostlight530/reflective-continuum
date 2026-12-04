@@ -122,11 +122,10 @@ Each entry records current main identity and its relation to today's A1 input cu
 
 ## Counterevidence and period decisions
 
-- Source publisher count is not the number of files, languages, tasks or repositories citing it.
-- New MCP documents concern verifiable principal and repeatable-effect contracts, not newly observed host adoption.
-- Repeated local controls add a dated observation, not a new independent mechanism or scientific reproduction.
-- A nonempty named memory selfcheck is scoped to that memory store; equal counts do not establish persistent continuity.
-- KL, topology, documentary validation, CodeQL and delivery check different predicates.
+- GAS: Dec01 records a reopened file-backed fixture, but Dec03 file-backed creation failed before ingestion; Dec04 did not retry it. Dec03/04 named shared-memory stores are different invocation-scoped stores, not durable cross-day state.
+- Dec04 R1 accepts two inputs and rejects one; R2 observes two nodes/one edge, healthy=true for the named store, and healthy=false/INDETERMINATE_EMPTY_STATE for the separate empty control. Shared counts do not establish semantic drift=0.
+- Source identity remains unresolved: local continuum_db.py blob 7177e758248597a5f56033cd0480143ed5a10de1 versus remote d284ceba7313288c751762c74ce7f21bd407bcdd. The latter was independently retrieved from current main on Dec04; no local byte repair or exact-remote-tree execution claimed.
+- Retest only after reconciling source bytes and obtaining a file-backed close/reopen receipt; semantic drift NOT_COMPUTED, cross-process/crash durability NOT_EXECUTED.
 - W49 Nov30–Dec06 remains OPEN; current closed-week settlement is NOT_DUE.
 - December natural month and Dec01–15 semimonthly FINAL are NOT_DUE.
 - December D7/D10/D14/D30 windows have not reached their cutoffs; no manufactured audit credit.
@@ -135,12 +134,12 @@ Each entry records current main identity and its relation to today's A1 input cu
 
 ## Seven-axis acceptance at authoring
 
-- TASK_COMPLETENESS: refreshed declared December corpus and accepted today's owner outputs; scientific coverage remains explicitly scoped.
-- NUMERIC_GATE: this original A2 independently requires final GitHub additions >=100; no cross-PR aggregation.
+- TASK_COMPLETENESS: refreshed declared December corpus and accepted today's owner outputs; exact-blob custody does not independently prove an exhaustive source denominator or semantic correctness. Scientific coverage remains explicitly scoped.
+- NUMERIC_GATE: at authoring, final additions were pending; original [#702](https://github.com/lostlight530/reflective-continuum/pull/702) later merged with 151 GitHub additions (MET). Later revisions do not contribute to the original gate.
 - SEMANTIC_QUALITY: source custody, concrete accepted-output links and evidence boundaries; no invented claims or experiments.
 - DEPENDENCY: MET, actual original A1 merge and current-main full-content fresh read.
-- DELIVERY: candidate at authoring; final head, actual merge and additions retained separately after delivery.
-- MAIN_RETENTION: inputs refreshed; this new A2 requires post-merge verification.
+- DELIVERY: candidate at authoring; original [#702](https://github.com/lostlight530/reflective-continuum/pull/702) subsequently merged. Original accepted snapshot: [merge version](https://github.com/lostlight530/reflective-continuum/blob/e74ebef805daec73f43a4fd45661f91c46a68ac9/historical-audits/2026-12/2026-12-04-a2-month-content-review.md). This Dec04 in-place documentary refinement preserves that historical version and creates no new task credit.
+- MAIN_RETENTION: inputs refreshed at authoring; the original A2 was subsequently read in main. This proposed revision requires its own post-merge readback.
 - EXECUTION_VALIDATION: actual source/custody/native records only; absent CI is not CI PASS.
 
 ## Risk, rollback and next trigger
