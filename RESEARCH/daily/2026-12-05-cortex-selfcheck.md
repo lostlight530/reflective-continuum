@@ -32,3 +32,21 @@ Memory anchor establishes same-invocation sharing only; close/reopen durability,
 Semantic drift NOT_COMPUTED; convergence drill NOT_EXECUTED.
 Raw/normalized byte accounting resolves the prior identity-comparison ambiguity; file-backed durability remains unverified.
 W49 and December OPEN. No runtime, formal data, archive, dependency, Actions, schedule or frontend changes.
+
+## Same-day cloud evidence refinement — store lifetime
+
+Supplement producer: ChatGPT cloud reviewer; original R2 producer, run timestamp, counts and PARTIAL state above are unchanged.
+
+The [pinned selfcheck implementation](https://github.com/lostlight530/reflective-continuum/blob/33676bef4d7eebfe1aa0df0adb20d51ea277fd62/CODE/tasks/cortex_selfcheck.py) (blob 51b6322923cca67a782cb0ae0ac059a8f78d0dbb) computes checks_passed from the checks dictionary, separately detects empty state and reports healthy only if checks pass and state is nonempty. Its CLI exit status reflects checks_passed, not healthy or cross-task continuity. The FTS5 count query establishes queryability, not complete semantic index membership. Do not treat a nonempty count as source truth or graph convergence.
+
+Independent authored SQLite lifetime control (not GraphDB or R1/R2 execution): 2026-12-05T04:54:14.682976Z, Python 3.13.5 / SQLite 3.46.1. Open named URI file:cloud_dec05_fixture?mode=memory&cache=shared using uri=True, create table t and commit one row; read from second connection, close both, then reopen the same URI.
+
+| Observation | Result |
+| --- | --- |
+| Second connection while anchor remains alive | 1 row |
+| Reopen same name after all connections close | table t absent |
+| Assertions / process | passed / exit 0 |
+
+A store name can be stable while its lifetime identity changes. The original R1/R2 shared-anchor receipt therefore supports same-invocation sharing but not survival after last close. This control uses a separate synthetic table and does not replay the original GAS graph or prove file-backed durability.
+
+Next retest: actual pinned GraphDB with a uniquely identified file-backed store; commit, close all handles, reopen, verify exact node/edge and content identities, then compute drift only over comparable snapshots. Crash recovery remains a distinct test. Status: SYNTHETIC_LIFETIME_CONTROL / NATIVE_RETEST_NOT_EXECUTED / DRIFT_NOT_COMPUTED; no extra R2, periodic or execution credit.
