@@ -50,3 +50,19 @@ Independent authored SQLite lifetime control (not GraphDB or R1/R2 execution): 2
 A store name can be stable while its lifetime identity changes. The original R1/R2 shared-anchor receipt therefore supports same-invocation sharing but not survival after last close. This control uses a separate synthetic table and does not replay the original GAS graph or prove file-backed durability.
 
 Next retest: actual pinned GraphDB with a uniquely identified file-backed store; commit, close all handles, reopen, verify exact node/edge and content identities, then compute drift only over comparable snapshots. Crash recovery remains a distinct test. Status: SYNTHETIC_LIFETIME_CONTROL / NATIVE_RETEST_NOT_EXECUTED / DRIFT_NOT_COMPUTED; no extra R2, periodic or execution credit.
+
+### Dec01–05 store evidence comparison / cloud continuation
+
+The five existing R2 owners and previous #699/#703 clarifications establish distinct fixture boundaries, not five observations of one persistent database.
+
+| Date / owner | Store and observation boundary |
+| --- | --- |
+| [Dec01](2026-12-01-cortex-selfcheck.md) | temporary file fixture reopened for R2; no production/crash durability |
+| [Dec02](2026-12-02-cortex-selfcheck.md) | same temporary path within that day's R1→R2; separate empty control |
+| [Dec03](2026-12-03-cortex-selfcheck.md) | file creation/cleanup failed; named shared-memory fixture with live anchor |
+| [Dec04](2026-12-04-cortex-selfcheck.md) | new named memory store, no file retry; raw versus normalized source identity then unresolved |
+| Dec05 | new named memory store; raw/normalized byte identity distinction resolved in original record |
+
+Further actual lifetime control, separate from earlier cloud fixture and Codex GAS: 2026-12-05T06:26:41.603931Z, Python3.13.5 / SQLite3.46.1, named URI file:cloud_dec05_window_control?mode=memory&cache=shared. Creator creates t(v), commits one row; a second connection reads one row. Close creator while second remains live: second still reads one. Close second (last handle), reopen same URI: sqlite_master has zero tables named t. Assertions passed, exit0, connections closed.
+
+This extends the earlier cloud lifetime test by distinguishing original creator closure from last-handle closure. No GraphDB/native rerun, file persistence or multi-process durability is established. Dec01/02 reopen evidence remains legitimate for those individual file fixtures; it is not invalidated by Dec03 failure, nor can Dec05 source identity correction retrospectively supply missing Dec03 execution evidence. Drift requires matched store identity and comparable content/edge snapshots, not equality of counts. DRIFT_NOT_COMPUTED; no additional R2/date/period credit.
