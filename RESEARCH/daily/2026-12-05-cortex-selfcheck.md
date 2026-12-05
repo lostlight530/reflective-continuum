@@ -32,3 +32,37 @@ Memory anchor establishes same-invocation sharing only; close/reopen durability,
 Semantic drift NOT_COMPUTED; convergence drill NOT_EXECUTED.
 Raw/normalized byte accounting resolves the prior identity-comparison ambiguity; file-backed durability remains unverified.
 W49 and December OPEN. No runtime, formal data, archive, dependency, Actions, schedule or frontend changes.
+
+## Same-day cloud evidence refinement — store lifetime
+
+Supplement producer: ChatGPT cloud reviewer; original R2 producer, run timestamp, counts and PARTIAL state above are unchanged.
+
+The [pinned selfcheck implementation](https://github.com/lostlight530/reflective-continuum/blob/33676bef4d7eebfe1aa0df0adb20d51ea277fd62/CODE/tasks/cortex_selfcheck.py) (blob 51b6322923cca67a782cb0ae0ac059a8f78d0dbb) computes checks_passed from the checks dictionary, separately detects empty state and reports healthy only if checks pass and state is nonempty. Its CLI exit status reflects checks_passed, not healthy or cross-task continuity. The FTS5 count query establishes queryability, not complete semantic index membership. Do not treat a nonempty count as source truth or graph convergence.
+
+Independent authored SQLite lifetime control (not GraphDB or R1/R2 execution): 2026-12-05T04:54:14.682976Z, Python 3.13.5 / SQLite 3.46.1. Open named URI file:cloud_dec05_fixture?mode=memory&cache=shared using uri=True, create table t and commit one row; read from second connection, close both, then reopen the same URI.
+
+| Observation | Result |
+| --- | --- |
+| Second connection while anchor remains alive | 1 row |
+| Reopen same name after all connections close | table t absent |
+| Assertions / process | passed / exit 0 |
+
+A store name can be stable while its lifetime identity changes. The original R1/R2 shared-anchor receipt therefore supports same-invocation sharing but not survival after last close. This control uses a separate synthetic table and does not replay the original GAS graph or prove file-backed durability.
+
+Next retest: actual pinned GraphDB with a uniquely identified file-backed store; commit, close all handles, reopen, verify exact node/edge and content identities, then compute drift only over comparable snapshots. Crash recovery remains a distinct test. Status: SYNTHETIC_LIFETIME_CONTROL / NATIVE_RETEST_NOT_EXECUTED / DRIFT_NOT_COMPUTED; no extra R2, periodic or execution credit.
+
+### Dec01–05 store evidence comparison / cloud continuation
+
+The five existing R2 owners and previous #699/#703 clarifications establish distinct fixture boundaries, not five observations of one persistent database.
+
+| Date / owner | Store and observation boundary |
+| --- | --- |
+| [Dec01](2026-12-01-cortex-selfcheck.md) | temporary file fixture reopened for R2; no production/crash durability |
+| [Dec02](2026-12-02-cortex-selfcheck.md) | same temporary path within that day's R1→R2; separate empty control |
+| [Dec03](2026-12-03-cortex-selfcheck.md) | file creation/cleanup failed; named shared-memory fixture with live anchor |
+| [Dec04](2026-12-04-cortex-selfcheck.md) | new named memory store, no file retry; raw versus normalized source identity then unresolved |
+| Dec05 | new named memory store; raw/normalized byte identity distinction resolved in original record |
+
+Further actual lifetime control, separate from earlier cloud fixture and Codex GAS: 2026-12-05T06:26:41.603931Z, Python3.13.5 / SQLite3.46.1, named URI file:cloud_dec05_window_control?mode=memory&cache=shared. Creator creates t(v), commits one row; a second connection reads one row. Close creator while second remains live: second still reads one. Close second (last handle), reopen same URI: sqlite_master has zero tables named t. Assertions passed, exit0, connections closed.
+
+This extends the earlier cloud lifetime test by distinguishing original creator closure from last-handle closure. No GraphDB/native rerun, file persistence or multi-process durability is established. Dec01/02 reopen evidence remains legitimate for those individual file fixtures; it is not invalidated by Dec03 failure, nor can Dec05 source identity correction retrospectively supply missing Dec03 execution evidence. Drift requires matched store identity and comparable content/edge snapshots, not equality of counts. DRIFT_NOT_COMPUTED; no additional R2/date/period credit.

@@ -31,3 +31,11 @@ Memory anchor establishes same-invocation sharing only; close/reopen durability,
 Semantic drift NOT_COMPUTED; convergence drill NOT_EXECUTED.
 Raw/normalized byte accounting resolves the prior identity-comparison ambiguity; file-backed durability remains unverified.
 W49 and December OPEN. No runtime, formal data, archive, dependency, Actions, schedule or frontend changes.
+
+## Same-day cloud continuation — input and recovery population
+
+The retained [Dec01 R1](2026-12-01-dehydrated-report.md) and [Dec02 R1](2026-12-02-dehydrated-report.md) file-fixture observations and [Dec03](2026-12-03-dehydrated-report.md)/[Dec04](2026-12-04-dehydrated-report.md) memory controls must be compared at their actual invocation/store boundaries. Prior #699/#703 documented the changed entry point, fixture identities, failed file attempt and then-unresolved raw/normalized blob comparison. Today's source correction does not rewrite those historical cutoffs.
+
+For a future semantic comparison, distinguish exact input node IDs/content, edge endpoints/type, acceptance/rejection reasons, actual commit boundary, store incarnation and R2 observation cut. Equal accepted2/rejected1 or nodes2/edges1 can coexist with changed content or an edge relation; equality of cardinality is not semantic equality. The paired [Dec05 R2](2026-12-05-cortex-selfcheck.md) contains a separate synthetic last-handle control, not a new R1 ingestion.
+
+Proposed next negative control: keep counts fixed while changing one node content or edge type and check a versioned content/edge snapshot comparator. File-backed close/reopen and crash recovery remain separate experiments. NOT_EXECUTED here; no historical drift calculation, new R1 or native validation credit.
