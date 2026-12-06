@@ -1,7 +1,7 @@
 # GAS cortex-selfcheck — 2026-12-05
 
 - Canonical task: reflective/gas/R2; Codex; Asia/Shanghai.
-- Base main: d03980433f75f15d5186fb703aa2b3a56f55adf2.
+- Authoring/delivery base main: d03980433f75f15d5186fb703aa2b3a56f55adf2.
 - Actual wrapper start: 2026-12-05T02:40:10.756054+00:00; Python3.12.16 / SQLite3.53.1; exit0.
 - Status: PARTIAL_LOCAL_MEMORY_FIXTURE / RAW_REMOTE_BLOB_VERIFIED / LF_NORMALIZED_MODULE_EXECUTED.
 
@@ -66,3 +66,12 @@ The five existing R2 owners and previous #699/#703 clarifications establish dist
 Further actual lifetime control, separate from earlier cloud fixture and Codex GAS: 2026-12-05T06:26:41.603931Z, Python3.13.5 / SQLite3.46.1, named URI file:cloud_dec05_window_control?mode=memory&cache=shared. Creator creates t(v), commits one row; a second connection reads one row. Close creator while second remains live: second still reads one. Close second (last handle), reopen same URI: sqlite_master has zero tables named t. Assertions passed, exit0, connections closed.
 
 This extends the earlier cloud lifetime test by distinguishing original creator closure from last-handle closure. No GraphDB/native rerun, file persistence or multi-process durability is established. Dec01/02 reopen evidence remains legitimate for those individual file fixtures; it is not invalidated by Dec03 failure, nor can Dec05 source identity correction retrospectively supply missing Dec03 execution evidence. Drift requires matched store identity and comparable content/edge snapshots, not equality of counts. DRIFT_NOT_COMPUTED; no additional R2/date/period credit.
+
+## Provenance field correction — actual review 2026-12-06
+
+The original field labelled Base main named a later authoring/delivery revision, not the revision available at wrapper start.
+Execution source baseline: 63647b6a8baa819d5cc9d9a054ecb4e6ab96861e.
+Original execution timestamp, run ID, inputs and result are unchanged.
+The Dec05 initial remote-baseline receipt and source blob comparisons identify the execution source; the later A1 merge cannot travel backward in time.
+The original mistaken label remains recoverable in Git history; this correction adds no execution or replication credit.
+Subsequent source equality is proved per imported blob, not by treating the whole retained sandbox as a clean checkout.
