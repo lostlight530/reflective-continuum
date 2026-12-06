@@ -1,7 +1,7 @@
 # GAS dehydrated-report — 2026-12-05
 
 - Canonical task: reflective/gas/R1; Codex; Asia/Shanghai.
-- Base main: d03980433f75f15d5186fb703aa2b3a56f55adf2.
+- Authoring/delivery base main: d03980433f75f15d5186fb703aa2b3a56f55adf2.
 - Actual wrapper start: 2026-12-05T02:40:10.756054+00:00; Python3.12.16 / SQLite3.53.1; exit0.
 - Status: PARTIAL_LOCAL_MEMORY_FIXTURE / RAW_REMOTE_BLOB_VERIFIED / LF_NORMALIZED_MODULE_EXECUTED.
 
@@ -39,3 +39,12 @@ The retained [Dec01 R1](2026-12-01-dehydrated-report.md) and [Dec02 R1](2026-12-
 For a future semantic comparison, distinguish exact input node IDs/content, edge endpoints/type, acceptance/rejection reasons, actual commit boundary, store incarnation and R2 observation cut. Equal accepted2/rejected1 or nodes2/edges1 can coexist with changed content or an edge relation; equality of cardinality is not semantic equality. The paired [Dec05 R2](2026-12-05-cortex-selfcheck.md) contains a separate synthetic last-handle control, not a new R1 ingestion.
 
 Proposed next negative control: keep counts fixed while changing one node content or edge type and check a versioned content/edge snapshot comparator. File-backed close/reopen and crash recovery remain separate experiments. NOT_EXECUTED here; no historical drift calculation, new R1 or native validation credit.
+
+## Provenance field correction — actual review 2026-12-06
+
+The original field labelled Base main named a later authoring/delivery revision, not the revision available at wrapper start.
+Execution source baseline: 63647b6a8baa819d5cc9d9a054ecb4e6ab96861e.
+Original execution timestamp, run ID, inputs and result are unchanged.
+The Dec05 initial remote-baseline receipt and source blob comparisons identify the execution source; the later A1 merge cannot travel backward in time.
+The original mistaken label remains recoverable in Git history; this correction adds no execution or replication credit.
+Subsequent source equality is proved per imported blob, not by treating the whole retained sandbox as a clean checkout.
