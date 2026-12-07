@@ -37,3 +37,14 @@ Retain SAME_DATE != SAME_STORE and require runtime revision, store identity, sna
 Obtain retained comparable versioned snapshots before a historical delta
 New source framing evidence can narrow current uncertainty without erasing Dec03–04 original limitations
 No dependency, credential, permission, workflow, frontend, formal data or sealed archive change. Existing historical failures remain unchanged.
+
+## Later comparison routing — 2026-12-07
+
+| Question | Appropriate receipt | Boundary |
+| --- | --- | --- |
+| Did an explicitly identified temporary file let another connection observe the fixture? | [December 1 R2](../daily/2026-12-01-cortex-selfcheck.md) and [December 2 R2](../daily/2026-12-02-cortex-selfcheck.md) | Within their respective temporary store lifetimes only |
+| Does reopening a shared-memory URI after its last handle closes preserve state? | [December 5 R2 lifetime control](../daily/2026-12-05-cortex-selfcheck.md) | Separate synthetic SQLite table; not a historical GAS graph comparison |
+| Did an explicit version change affect structural and lexical outputs? | [December 7 W50 R2](../daily/2026-12-07-cortex-selfcheck.md#later-caller-scope-readback--2026-12-07) | Constructed same-invocation graph; not a W49 input or external semantic judgment |
+| Would valid graph references confirm the cited source? | [Companion W49 R4](2026-W49-reference-audit.md#decision-and-counterevidence) | SQLite structure, version membership and source entailment require separate evidence |
+
+For a future longitudinal test retain the actual revision, source-backed input identity and two versioned snapshots with node IDs/content and edge endpoints/types. Run a fixed query set against each comparable snapshot and keep structural and lexical results separate. This is a follow-up evidence requirement, not a new W49 execution or drift estimate

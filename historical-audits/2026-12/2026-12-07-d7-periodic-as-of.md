@@ -73,3 +73,9 @@ Targeted document/source/link review and actual remote reads only
 Unavailable independent Human Review is not claimed
 D7 has no borrowed >=100 additions credit from A1/A2
 Documentary risk only; normal focused revert without deleting history
+
+## Later delivery readback — 2026-12-07
+
+- This follow-up compares the original [D7 PR #715](https://github.com/lostlight530/reflective-continuum/pull/715) and the later [A2 PR #716](https://github.com/lostlight530/reflective-continuum/pull/716) against the pinned main at `481cadddfe770b8848eccccbf3da403d3de96a24`
+- The subsequent A2 merged at `2026-12-07T03:04:13Z`, final head `ddb095bb9593f30d7f9b5cae479395acc729b100`, with `268` additions; the [A2 owner](2026-12-07-a2-month-content-review.md) is retained. This proves delivery after the original cut, not an A2 observation during that cut or credit for a second D7
+- The D7 logical date and AS_OF window above are preserved. An exact original `checked_at` was not recorded; neither merge timestamp is substituted for it. No full-day, weekly-execution or external-validation result is inferred
