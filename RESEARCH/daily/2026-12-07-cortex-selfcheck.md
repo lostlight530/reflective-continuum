@@ -37,3 +37,10 @@ No separate test-suite total is invented; five selfcheck predicates are not five
 Same process, same named store, anchor held: explicit same-store relation for this invocation only
 No independent authority, durable file, crash recovery, cross-task or cross-day state claim
 No dependency, credential, permission, workflow, frontend, formal data or sealed archive change. Existing historical failures remain unchanged.
+
+## Later caller-scope readback — 2026-12-07
+
+- The [paired R1](2026-12-07-dehydrated-report.md) records one accepted observer call, one invalid-content rejection, and direct construction of version 2. R2 reads the anchor-held fixture; neither the three physical node-version rows nor the two version-2 nodes are an accepted-ingestion count
+- The [selfcheck CLI](https://github.com/lostlight530/reflective-continuum/blob/fa8d0ba9e2df171693bae430482af5a63b98aee2/CODE/tasks/cortex_selfcheck.py) maps exit 0 to `checks_passed`, not to `healthy`. The separate empty control can therefore have checks passing while its state remains `INDETERMINATE_EMPTY_STATE`; this is a code readback, not an observed CLI exit
+- The [drift audit CLI](https://github.com/lostlight530/reflective-continuum/blob/fa8d0ba9e2df171693bae430482af5a63b98aee2/CODE/tasks/semantic_drift_audit.py) uses exit 1 to report any caller-selected lexical top-result change after a successful run. This receipt called `run_audit`, so no separate CLI exit is recorded. Structural differences and selected lexical rank changes must be read from their separate fields, not from one process status
+- Nothing here changes the fixture health result, production custody, or W49 historical drift status
