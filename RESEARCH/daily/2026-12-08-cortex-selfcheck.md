@@ -10,8 +10,7 @@ Execution: Python 3.12.16, SQLite 3.53.1; 11 current source blobs checked
 This repeats a known synthetic fixture as a regression observation; no novelty or independent experiment count is awarded.
 
 ## Actual outcomes
-- Valid A/alpha ingestion: true
-- Empty B content accepted: false
+- Input state: same bounded fixture as [R1 ingestion](2026-12-08-dehydrated-report.md); not a separate persisted corpus.
 - Foreign-key violations: 0
 - Version 1: one node, zero edges
 - Version 2: two nodes, one edge
@@ -19,7 +18,7 @@ This repeats a known synthetic fixture as a regression observation; no novelty o
 - Empty control: INDETERMINATE_EMPTY_STATE, healthy false
 
 ## Interpretation
-R2 invokes the actual Cortex Selfcheck against the named shared in-memory store. All five named checks pass, but the empty store correctly does not become healthy.
+R2 invokes the actual Cortex Selfcheck against the named shared in-memory store. The recorded outcome is 5/5 checks passing for this selfcheck; the empty-store control remains indeterminate. Individual check names are not enumerated in this report.
 An exact-source helper copy is used to preserve the original GraphDB implementation while supporting a named in-memory store; source identity is separate from invocation identity.
 Same date does not establish durable cross-task storage or cross-day comparable snapshots.
 
