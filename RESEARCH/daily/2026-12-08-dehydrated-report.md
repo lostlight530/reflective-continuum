@@ -15,8 +15,8 @@ This repeats a known synthetic fixture as a regression observation; no novelty o
 - Foreign-key violations: 0
 - Version 1: one node, zero edges
 - Version 2: two nodes, one edge
-- Nonempty selfcheck: OBSERVED_NONEMPTY_STATE, healthy true
-- Empty control: INDETERMINATE_EMPTY_STATE, healthy false
+- Empty B was rejected; the original exception or rollback reason is not retained in this report.
+- The companion [R2 selfcheck](2026-12-08-cortex-selfcheck.md) records the nonempty and empty controls from the same bounded fixture.
 
 ## Interpretation
 R1 records acceptance/rejection in this invocation's synthetic input only. It is not an ingestion of the external research corpus or a production history update.
