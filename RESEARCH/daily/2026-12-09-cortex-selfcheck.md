@@ -21,6 +21,8 @@ No helper source replacement: the unchanged current GraphDB implementation is im
 Nonempty store: OBSERVED_NONEMPTY_STATE, healthy True, nodes=1, edges=0.
 Separate empty control: INDETERMINATE_EMPTY_STATE, healthy False; five configured checks can pass while the state remains indeterminate.
 
+The returned `healthy` field is scoped to this named local database (`checks_passed and not empty`), not overall system health. The native selfcheck CLI exit status follows `checks_passed`, so it can exit `0` even for the indeterminate empty control. That is the native entry point's contract, not a recovered exit code for the original wrapper command or a unit-test tally.
+
 ## Exact source custody
 - `CODE/continuum_db.py` — `d284ceba7313288c751762c74ce7f21bd407bcdd`
 - `CODE/cortex_observer.py` — `1f9f57e6f2995797cd884e6c025542b4cd924a54`
