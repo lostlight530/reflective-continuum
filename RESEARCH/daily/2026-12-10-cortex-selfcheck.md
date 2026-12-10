@@ -33,3 +33,12 @@ The same invocation also retains the rejected empty input, asserted dangling-edg
 Normal close/reopen persistence for this authored local file is newly observed. It does not prove crash durability, production source truth, long-horizon reliability, or continuity with yesterday's in-memory fixture.
 Cross-day semantic drift remains NOT_COMPUTED: the current on-disk fixture and historical authored stores do not form a comparable persisted production corpus. Missing comparison is not zero drift.
 W50 and December remain OPEN; no scientific replication or retrospective execution credit.
+
+## Later same-date native source ingestion
+Actual observation: 2026-12-10T02:40:43.521463+00:00. Current `InsightMorpher.morph_from_file` was executed against exact public Git commit messages, with one named task-local SQLite file and subsequent close/reopen selfcheck.
+Input SHA-256: `f8f7ea7d6cbad99713499111920410492a338a8078b16b09f4ba7b94a4bc100a`; source commits: `0b61afb89e726bc9d9e45b6a4d6299d4020a9b6e`, `2cfb142f25edf88acab0ed29d6d08ec1b102cff7`, `0d581a39ce653c6601e5a163cf9e8d265f8d664d`.
+Total inputs 3; accepted 2; rejected one, reason `reflection_depth_exhausted`. The default depth/entropy rules were not weakened to force acceptance.
+Raw per-input outcomes: `[{"id": "0b61afb89e726bc9d9e45b6a4d6299d4020a9b6e", "accepted": true, "reasons": []}, {"id": "2cfb142f25edf88acab0ed29d6d08ec1b102cff7", "accepted": true, "reasons": []}, {"id": "0d581a39ce653c6601e5a163cf9e8d265f8d664d", "accepted": false, "reasons": ["reflection_depth_exhausted"]}]`.
+Persisted digest before close `67027acddd2865992f8d381fdeac0b93ece5313424df0ffbc4b9611a636936b9` equals after reopen `67027acddd2865992f8d381fdeac0b93ece5313424df0ffbc4b9611a636936b9`. Selfcheck: `{"foreign_keys": true, "fts5": true, "integrity": true, "rule_engine": true, "initialization": true}`; healthy only for the retained two-node state, not all input admission or source truth.
+The first task-local assertion wrongly expected three accepts and failed; inspecting the actual default engine exposed the legal third-input rejection. The repository implementation was not changed. The later run asserts retained-node/digest agreement instead of forcing an acceptance result.
+This strengthens the same R1/R2 dated unit, not another Daily, independent producer or historical window. Cross-day semantic drift remains NOT_COMPUTED. The raw source-message inputs, not whole source diffs or semantic claims, define ingestion scope.
