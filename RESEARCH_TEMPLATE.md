@@ -201,6 +201,9 @@ Complete when this record produces a reusable artifact or reports a rerun; other
 - Object and resolved revision:
 - Archival anchor, when available: software-family concept DOI and exact version DOI recorded separately
 - Input and environment references:
+- Review basis: name any documentary inspection or bounded rerun; mark planned but unperformed checks `NOT_EXECUTED`. Independently of that evidence class, give the exact reviewed revision, reviewer relationship and result source when applicable. A different reviewer is not necessarily an independent replicator.
+- State and persistence scope: For graph-state claims, name the inspected store or fixture, snapshot and query/threshold, then distinguish same-connection visibility from readback after reopening the same store. A successful check of an empty fixture does not establish persisted state in a different store.
+- 对图状态声明，标明被查验的存储或夹具、快照和查询／阈值，区分同一连接内可见与重开同一存储后的读回。空夹具检查成功不能证明另一存储的持久状态。
 - Procedure or command actually executed:
 - Comparison criterion and expected observable:
 - Produced artifact references and byte hashes, where applicable:
