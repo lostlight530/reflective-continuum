@@ -1,0 +1,35 @@
+# R1 — 2026-12-10 / Actual close-reopen persistence, not historical drift
+
+## Identity and input
+Task: reflective/gas/R1; producer Codex / GPT_NATIVE / HUMAN_REQUESTED
+Base main: 691ddbb4b4b01aaa87302067125ff8063d3ea8f5; observed 2026-12-10T02:19:50.618950+00:00
+Actual local procedure: `python -B -X utf8 run_today.py reflective`
+Unchanged current GraphDB source, an authored DEC10 input and a task-local on-disk SQLite file. Companion R1/R2 use the same execution and named file; no independent producer claim.
+
+## Actual outcomes
+- Valid current source ingestion accepted the authored DEC10 node
+- Producer connection closed; a new GraphDB connection reopened the same file
+- Reopened nodes: ["DEC10"]; foreign-key violations: []
+- Digest before close: `9d48b9560e7b300c45b7afb9c4cef1ba9b891e7e1bc439b30fbda4a3432b76f8`
+- Digest after reopen: `9d48b9560e7b300c45b7afb9c4cef1ba9b891e7e1bc439b30fbda4a3432b76f8`
+- Selfcheck states: {"foreign_keys": true, "fts5": true, "integrity": true, "rule_engine": true, "initialization": true}
+- Reopened selfcheck healthy: True
+
+## Source custody
+- `CODE/continuum_db.py` — `d284ceba7313288c751762c74ce7f21bd407bcdd`
+- `CODE/cortex_observer.py` — `1f9f57e6f2995797cd884e6c025542b4cd924a54`
+- `CODE/drift_detector.py` — `39ccd4a4b9c22a5a093a0e907c27501b1c1d230f`
+- `CODE/entropy_analyzer.py` — `16a22defc7d6c2ff85efbd1b7edeb880e0828632`
+- `CODE/reflective_validator.py` — `546f530b68f29342db1eee3a00224de6172cad55`
+- `CODE/__init__.py` — `14ac737c97ade25288d6a50693d4228cf9e4c77e`
+- `CODE/tasks/convergence_drill.py` — `af18b9f5b6c6e6e601632a8c952f1b19c1b93ea5`
+- `CODE/tasks/cortex_selfcheck.py` — `51b6322923cca67a782cb0ae0ac059a8f78d0dbb`
+- `CODE/tasks/insight_morpher.py` — `62c4fec144c7d2e213bb3b3631aa38257c4b3ae4`
+- `CODE/tasks/semantic_drift_audit.py` — `2ff955a97a82cd7b26274f7def7c5b1b5a955070`
+- `CODE/tasks/__init__.py` — `58e079f1b3ad294aea663967f078573cef56a4d8`
+
+## Countercontrols and continuity
+The same invocation also retains the rejected empty input, asserted dangling-edge rejection, unchanged digest on rejection, and an empty in-memory-store negative selfcheck. A handled expected IntegrityError is not a run failure.
+Normal close/reopen persistence for this authored local file is newly observed. It does not prove crash durability, production source truth, long-horizon reliability, or continuity with yesterday's in-memory fixture.
+Cross-day semantic drift remains NOT_COMPUTED: the current on-disk fixture and historical authored stores do not form a comparable persisted production corpus. Missing comparison is not zero drift.
+W50 and December remain OPEN; no scientific replication or retrospective execution credit.
