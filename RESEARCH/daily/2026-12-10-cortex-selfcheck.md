@@ -7,7 +7,7 @@ Actual local procedure: `python -B -X utf8 run_today.py reflective`
 Unchanged current GraphDB source, an authored DEC10 input and a task-local on-disk SQLite file. Companion R1/R2 use the same execution and named file; no independent producer claim.
 
 ## Actual outcomes
-- Valid current source ingestion accepted the authored DEC10 node
+- [R1 admission record](2026-12-10-dehydrated-report.md#actual-outcomes) identifies DEC10 as the accepted input; this record checks the resulting store
 - Producer connection closed; a new GraphDB connection reopened the same file
 - Reopened nodes: ["DEC10"]; foreign-key violations: []
 - Digest before close: `9d48b9560e7b300c45b7afb9c4cef1ba9b891e7e1bc439b30fbda4a3432b76f8`
@@ -38,7 +38,6 @@ W50 and December remain OPEN; no scientific replication or retrospective executi
 Actual observation: 2026-12-10T02:40:43.521463+00:00. Current `InsightMorpher.morph_from_file` was executed against exact public Git commit messages, with one named task-local SQLite file and subsequent close/reopen selfcheck.
 Input SHA-256: `f8f7ea7d6cbad99713499111920410492a338a8078b16b09f4ba7b94a4bc100a`; source commits: `0b61afb89e726bc9d9e45b6a4d6299d4020a9b6e`, `2cfb142f25edf88acab0ed29d6d08ec1b102cff7`, `0d581a39ce653c6601e5a163cf9e8d265f8d664d`.
 Total inputs 3; accepted 2; rejected one, reason `reflection_depth_exhausted`. The default depth/entropy rules were not weakened to force acceptance.
-Raw per-input outcomes: `[{"id": "0b61afb89e726bc9d9e45b6a4d6299d4020a9b6e", "accepted": true, "reasons": []}, {"id": "2cfb142f25edf88acab0ed29d6d08ec1b102cff7", "accepted": true, "reasons": []}, {"id": "0d581a39ce653c6601e5a163cf9e8d265f8d664d", "accepted": false, "reasons": ["reflection_depth_exhausted"]}]`.
+See [R1's input-by-input record](2026-12-10-dehydrated-report.md#later-same-date-native-source-ingestion) for the three admission outcomes and the failed original assertion. The R2 denominator is the two retained nodes, not the three source inputs.
 Persisted digest before close `67027acddd2865992f8d381fdeac0b93ece5313424df0ffbc4b9611a636936b9` equals after reopen `67027acddd2865992f8d381fdeac0b93ece5313424df0ffbc4b9611a636936b9`. Selfcheck: `{"foreign_keys": true, "fts5": true, "integrity": true, "rule_engine": true, "initialization": true}`; healthy only for the retained two-node state, not all input admission or source truth.
-The first task-local assertion wrongly expected three accepts and failed; inspecting the actual default engine exposed the legal third-input rejection. The repository implementation was not changed. The later run asserts retained-node/digest agreement instead of forcing an acceptance result.
 This strengthens the same R1/R2 dated unit, not another Daily, independent producer or historical window. Cross-day semantic drift remains NOT_COMPUTED. The raw source-message inputs, not whole source diffs or semantic claims, define ingestion scope.
