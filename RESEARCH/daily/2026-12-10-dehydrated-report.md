@@ -8,12 +8,7 @@ Unchanged current GraphDB source, an authored DEC10 input and a task-local on-di
 
 ## Actual outcomes
 - Valid current source ingestion accepted the authored DEC10 node
-- Producer connection closed; a new GraphDB connection reopened the same file
-- Reopened nodes: ["DEC10"]; foreign-key violations: []
-- Digest before close: `9d48b9560e7b300c45b7afb9c4cef1ba9b891e7e1bc439b30fbda4a3432b76f8`
-- Digest after reopen: `9d48b9560e7b300c45b7afb9c4cef1ba9b891e7e1bc439b30fbda4a3432b76f8`
-- Selfcheck states: {"foreign_keys": true, "fts5": true, "integrity": true, "rule_engine": true, "initialization": true}
-- Reopened selfcheck healthy: True
+- The accepted node handed off to [R2 persistence and selfcheck](2026-12-10-cortex-selfcheck.md#actual-outcomes) was DEC10; R2 owns the reopen and digest readback
 
 ## Source custody
 - `CODE/continuum_db.py` — `d284ceba7313288c751762c74ce7f21bd407bcdd`
@@ -39,6 +34,6 @@ Actual observation: 2026-12-10T02:40:43.521463+00:00. Current `InsightMorpher.mo
 Input SHA-256: `f8f7ea7d6cbad99713499111920410492a338a8078b16b09f4ba7b94a4bc100a`; source commits: `0b61afb89e726bc9d9e45b6a4d6299d4020a9b6e`, `2cfb142f25edf88acab0ed29d6d08ec1b102cff7`, `0d581a39ce653c6601e5a163cf9e8d265f8d664d`.
 Total inputs 3; accepted 2; rejected one, reason `reflection_depth_exhausted`. The default depth/entropy rules were not weakened to force acceptance.
 Raw per-input outcomes: `[{"id": "0b61afb89e726bc9d9e45b6a4d6299d4020a9b6e", "accepted": true, "reasons": []}, {"id": "2cfb142f25edf88acab0ed29d6d08ec1b102cff7", "accepted": true, "reasons": []}, {"id": "0d581a39ce653c6601e5a163cf9e8d265f8d664d", "accepted": false, "reasons": ["reflection_depth_exhausted"]}]`.
-Persisted digest before close `67027acddd2865992f8d381fdeac0b93ece5313424df0ffbc4b9611a636936b9` equals after reopen `67027acddd2865992f8d381fdeac0b93ece5313424df0ffbc4b9611a636936b9`. Selfcheck: `{"foreign_keys": true, "fts5": true, "integrity": true, "rule_engine": true, "initialization": true}`; healthy only for the retained two-node state, not all input admission or source truth.
+The retained two-node store handed off to [R2](2026-12-10-cortex-selfcheck.md#later-same-date-native-source-ingestion) is the result of those admission decisions, not a validation of all three inputs.
 The first task-local assertion wrongly expected three accepts and failed; inspecting the actual default engine exposed the legal third-input rejection. The repository implementation was not changed. The later run asserts retained-node/digest agreement instead of forcing an acceptance result.
 This strengthens the same R1/R2 dated unit, not another Daily, independent producer or historical window. Cross-day semantic drift remains NOT_COMPUTED. The raw source-message inputs, not whole source diffs or semantic claims, define ingestion scope.
