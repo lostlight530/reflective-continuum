@@ -149,6 +149,10 @@ Preserve point-in-time history. Correct forward through explicit correction, rec
 
 Use `OPEN_RESEARCH.md` for method/positioning changes and `RESEARCH_TEMPLATE.md` for new research records. State store/graph/revision/environment identity, evidence actually executed or inspected, unresolved boundaries, and historical impact. Do not retrofit historical records to match the current template.
 
+For a material review, identify the exact reviewed revision and the evidence class; if a later head changes the evidence-bearing diff, say what must be rechecked rather than transferring the earlier result. For graph-state claims, name the inspected store or fixture, snapshot and query/threshold, then distinguish same-connection visibility from readback after reopening the same store. A successful check of an empty fixture does not establish persisted state in a different store.
+
+对重要审阅注明实际审过的修订及证据类别；若后续 head 改动了事关证据的差异，说明需重新核对的范围，不沿用旧结果。对图状态声明，标明被查验的存储或夹具、快照和查询／阈值，区分同一连接内可见与重开同一存储后的读回。空夹具检查成功不能证明另一存储的持久状态。
+
 ## Permanent boundary
 
 ```text

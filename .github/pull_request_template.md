@@ -25,6 +25,8 @@ Keep connection-local state, cross-run persistence, repeatability, source suppor
 
 List exact commands/checks actually run and their observed results.
 
+For material evidence or implementation review, identify the exact PR head SHA and the revision observed by each check if different. Note whether each result is documentary inspection, a bounded rerun, or separate review, and provide a run or source link when available. For a persistence claim, identify the store/snapshot and whether the result is same-connection visibility or readback after reopening the same store.
+
 ## Known limits / verification not performed
 
 List material checks, environments, storage identities, or evidence questions not exercised or unresolved.
