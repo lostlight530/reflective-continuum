@@ -1,0 +1,7 @@
+2026-12-11T00:43:19.628898Z GPT_NATIVE SOURCE_MESSAGE_RUN
+Captured stdout mirror; appended after execution from retained local receipts, not a reconstruction of historical runs.
+convergence_drill exit=0 stdout="{\"distinct_snapshots\": 1, \"iterations\": 100, \"repeatable\": true, \"scope\": \"fixed local SQLite fixture\"}\n"
+morph_from_file input_sha256=7d3e287429189d02ab529aaf4711414dddd9888cf9c1150855946b0335a0dedd result={"total":3,"accepted":2,"results":[{"id":"2097fa54c130a44a57e508289185424e2c27efe3","accepted":true,"reasons":[]},{"id":"31ce7cca873136b501daf02c9e6742076e71fd35","accepted":true,"reasons":[]},{"id":"bb4ab60ede81550084c471cc9e7eefe97d341d36","accepted":false,"reasons":["reflection_depth_exhausted"]}]}
+HARD_ROLLBACK id=bb4ab60ede81550084c471cc9e7eefe97d341d36 reason=reflection_depth_exhausted retained=false retry=false
+digest_before=67956e196d25123bbb4b109029827627240f1818dd491e76c56b47ede09d22a0 digest_after=67956e196d25123bbb4b109029827627240f1818dd491e76c56b47ede09d22a0
+selfcheck={"observed_at":"2026-12-11T00:43:19.987767+00:00","database":"TASK_LOCAL_STORE","checks":{"foreign_keys":true,"fts5":true,"integrity":true,"rule_engine":true,"initialization":true},"counts":{"nodes":2,"edges":0},"checks_passed":true,"state_status":"OBSERVED_NONEMPTY_STATE","healthy":true,"error_type":null,"health_scope":"named local database checks; not source truth or cross-task continuity"}
