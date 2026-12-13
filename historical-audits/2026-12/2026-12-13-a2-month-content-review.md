@@ -10,6 +10,8 @@
 - Applicable source/context entries: 58 (54 inherited exact; 0 changed; 4 added to this register)
 - Canonical December 1–12 dated native/subject files independently matched to the register: 24; Foundation living bilingual theory is inventoried by path, not a synthetic Daily count
 
+**2026-12-13 post-merge correction ([original #742](https://github.com/lostlight530/reflective-continuum/pull/742)):** The December 1–12 primary dated record count is **24** (12 GAS R1 records and 12 GAS R2 records). The Foundation-specific sentence above does not apply to this repository.
+
 ## Verified dependency
 - Original Dec13 A1: [#740](https://github.com/lostlight530/reflective-continuum/pull/740)
 - Final A1 head `48e0236fee6adf262b0afa9fa6fb85c92628065b` and GitHub original additions 361
