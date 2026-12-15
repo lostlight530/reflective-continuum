@@ -26,6 +26,14 @@ Current containers may mix old and new dated chunks; their current blob is not a
 No external actor independence, hidden scheduler completion or independent Human Review is inferred
 No new Special/Stage is claimed without its own trigger and execution evidence
 
+## 2026-12-15 maintenance readback: register delta
+
+At maintenance baseline `47569de355f9aca2e7b62fd706b5acbb4249f300`, joined the numbered A1 and A2 entries on repository-relative path and re-read each linked Git object. A1: 65 paths; A2: 68 paths. Shared: 65, all equal by blob; removed: 0; changed shared blobs: 0. Of 3 A2-only paths, one is the accepted A1 review dependency (PR #750); 2 are December 15 production records admitted by the wider window.
+
+The 2 non-A1 additions already existed byte-for-byte at the A1 source cut `997e0f68c447e2fc19621c464cd7cc24cc6d5f2f`; they entered the A2 register because its window includes December 15, not because they were created between the two cuts. The two added daily files are the Cortex self-check and the dehydrated report. They are different artifacts, not two independent reproductions or a shared database state.
+
+This is a later structural readback of the two registers, not a replay of the original review. It does not change the original cutoff, scientific disposition, run status, or corpus denominator.
+
 ## Unified per-file source/evidence/relationship register
 ### 1. GOVERNANCE/independent-gpt/README.md
 - Fixed source: https://github.com/lostlight530/reflective-continuum/blob/4d5c1b080a537adb47aa539b2377a0041930df70/GOVERNANCE/independent-gpt/README.md
