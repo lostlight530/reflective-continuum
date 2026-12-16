@@ -300,3 +300,18 @@
 
 ## Acceptance boundary
 Measure original A2 additions, merge and retention independently. This structural review is not a replay of source experiments or historical scheduler execution.
+
+## Later same-day Native reconciliation — 2026-12-16
+
+The maintainer identifies this as a temporary cloud-stage AS_OF cut, not an execution failure. This is a subsequent documentary review after original A2 #754 merged, not evidence that its earlier AS_OF cut already included later Native production. Original A1/A2 additions, delivery and cutoff are unchanged. The inherited register above remains frozen at its stated revision; the following delta extends current coverage without backdating original execution.
+
+Reconciliation base main: `a5b66f1dd159eb9219752dc8bb99d76e4e4e2b2c`
+
+| Later owner | Original Native PR | Final Git blob at reconciliation base | Disposition |
+| --- | --- | --- | --- |
+| [RESEARCH/daily/2026-12-16-cortex-selfcheck.md](https://github.com/lostlight530/reflective-continuum/blob/a5b66f1dd159eb9219752dc8bb99d76e4e4e2b2c/RESEARCH/daily/2026-12-16-cortex-selfcheck.md) | #755 | `7a3eb2600028bfe21f946b0e95e62cf82ae65ef1` | LATER_PRODUCTION_ADMITTED |
+| [RESEARCH/daily/2026-12-16-dehydrated-report.md](https://github.com/lostlight530/reflective-continuum/blob/a5b66f1dd159eb9219752dc8bb99d76e4e4e2b2c/RESEARCH/daily/2026-12-16-dehydrated-report.md) | #755 | `aa85a718a5653faf7bef34ce9d3b3f2243e28e64` | LATER_PRODUCTION_ADMITTED |
+
+Authored admission, rejection, dangling-edge rollback and named-store reopen fixtures; R1/R2 share the declared invocation, not independent scientific witnesses. Reported 33 tests were not rerun by this reconciliation. Cross-day semantic drift remains NOT_COMPUTED.
+
+Source bodies, original PR final heads and configured check results were reread separately. Git retention and structural checks do not establish external truth. W50 and D14 remain their prior closed-window reviews; W51 and December remain OPEN. Any punctuation-only successor changes blob identity but not these scientific boundaries.
