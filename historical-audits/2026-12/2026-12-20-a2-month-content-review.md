@@ -1,0 +1,205 @@
+# Independent A2 — reflective-continuum — 2026-12-20
+
+## Identity and original A1 gate
+
+- Logical Asia/Shanghai interval: December 1–20 inclusive. Dec20 remains partial; December and W51 not settled
+- Actual A2 readback UTC: 2026-12-20T02:08:23.032306+00:00; fresh pinned main `8e34b6fda833c6f7657a2389db8417e60be757e1`
+- [Original A1 #768](https://github.com/lostlight530/reflective-continuum/pull/768) merged 2026-12-20T02:07:58Z; original final head `919f25af936d86d07471e8eda1fad4633fd89ed5`, merge `8e34b6fda833c6f7657a2389db8417e60be757e1`, final GitHub additions 256
+- [Canonical A1](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-20-a1-source-content-review.md) read from fresh main at `685d65aa5c9e73a9e08d850480770946ff2c4256`, matching the merged result; gate preceded A2
+- [Owning contract](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/GOVERNANCE/independent-gpt/README.md) `270c743d0515e4d73041f77e5b1de8539740faa9`; scope GAS, Independent A2, not Native/periodic final or successor repair
+- 90 unique paths: 31 exact inheritance, 59 fresh source reads
+
+## Month-to-date relationship decisions
+
+- **STRENGTHENED** — Dec19 distinguished destination identity even when content digest and counts matched. Today tested the reverse discrepancy: same database key and node count can coexist with a replacement payload, changed digest and changed FTS retrieval
+- **CHANGED** — Replaying the same payload was stable, while replacing it was visible; writing a second version increased global rows without altering the selected first version digest. Key, content and selected revision are distinct identity dimensions
+- **UNCHANGED** — R1 and R2 are one directional pair per date, two reports, not two external experiments. Last-connection close behavior belongs to the shared-memory fixture, not a deployment or disk guarantee
+
+## Exact-path evidence register
+
+- [`GOVERNANCE/MAINTENANCE.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/GOVERNANCE/MAINTENANCE.md) · `7c6ffcf5b8156fa96dc8d4b7187756c7434bd28a`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`GOVERNANCE/independent-gpt/README.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/GOVERNANCE/independent-gpt/README.md) · `270c743d0515e4d73041f77e5b1de8539740faa9`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`README.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/README.md) · `77a2db3c2e0502120084762904171eeabc57f0b9`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-01-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-01-cortex-selfcheck.md) · `9df883b005918ebc5dad0c2038438353b429e348`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-01-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-01-dehydrated-report.md) · `95335518bb6393dd3d7ee698ada6029979474216`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-02-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-02-cortex-selfcheck.md) · `2ecf4d9dca107b3679254bdb2174077628f86b98`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-02-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-02-dehydrated-report.md) · `efdd177bcac51e1d7c14273c36ed4290048fe937`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-03-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-03-cortex-selfcheck.md) · `98282d2351bccb94acdca6f9fdb1b79071f87aa9`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-03-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-03-dehydrated-report.md) · `afb8e7c2368a6ba899e09fda43c16d121a77c61b`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-04-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-04-cortex-selfcheck.md) · `f5ff4dcd5c269f947ab68261fb1e93f72b6cbb80`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-04-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-04-dehydrated-report.md) · `ae5004b23ab3351520cdf0b0c0aadf3af5835018`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-05-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-05-cortex-selfcheck.md) · `63628f0146a42064b21d3e44576d0937a5734c86`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-05-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-05-dehydrated-report.md) · `bf9bfe67348afc6383ea8d5c7422f5e5092e7827`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-06-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-06-cortex-selfcheck.md) · `b8b4c0d646fa61fff6f77f406923e7de2cc357ee`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-06-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-06-dehydrated-report.md) · `ea4a062468329d95c7c62c5ea59fbb0459f450fb`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-07-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-07-cortex-selfcheck.md) · `8514d0417ca975d234ce700528a7a3bdfd8b9eae`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-07-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-07-dehydrated-report.md) · `5737a86ad7c23120e9ead3f95d6fbfd7a90da4db`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-08-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-08-cortex-selfcheck.md) · `3fdad92a59917a36657c6e1ef324438ab8a1b9bb`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-08-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-08-dehydrated-report.md) · `84aa527f7a0c6e582a64c3dd7d8681579fef5c9b`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-09-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-09-cortex-selfcheck.md) · `41892b7813ee2ef6738843740cf23b8a3c79ca3e`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-09-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-09-dehydrated-report.md) · `bbdbe18862551611c6a3811effe29d48b5d72ee4`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-10-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-10-cortex-selfcheck.md) · `bc25341b22a45e1099929c65eef9509de81a49e3`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-10-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-10-dehydrated-report.md) · `92f09fb0efc8c5faf658b0ca4b28d24f91677156`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-11-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-11-cortex-selfcheck.md) · `a22666175d9f24f974e4d5979b267ba805a2d7f0`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-11-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-11-dehydrated-report.md) · `ced632f96d552b54966536ed50eeb228a069a292`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-12-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-12-cortex-selfcheck.md) · `2beef6b42146b3a7a0d279a195e81709d9e7209d`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-12-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-12-dehydrated-report.md) · `63e1355bc7f293042b69c55593c176ffcbb35f65`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-13-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-13-cortex-selfcheck.md) · `7df5afe266f2e351eeed6270b9691315c438b534`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-13-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-13-dehydrated-report.md) · `d687a22cf4b454abfdb706a19cb0dd7c29e1a213`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-14-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-14-cortex-selfcheck.md) · `564df5590714cc0d1541bb6b0797d840d62d4e28`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-14-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-14-dehydrated-report.md) · `ff51134689a434a6c405ea91811aaa9ba7480d05`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-15-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-15-cortex-selfcheck.md) · `fce7b9ae7a4cf11f31a773e4f9988dd10f6ddc71`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-15-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-15-dehydrated-report.md) · `287e15d5787a23a5596394f0ba0353be43e4b904`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-16-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-16-cortex-selfcheck.md) · `7a3eb2600028bfe21f946b0e95e62cf82ae65ef1`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-16-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-16-dehydrated-report.md) · `aa85a718a5653faf7bef34ce9d3b3f2243e28e64`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-17-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-17-cortex-selfcheck.md) · `cd563cf8742825fe833eccc3872765fad27ec34b`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-17-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-17-dehydrated-report.md) · `4a63c14c7cbfa7f1fa45268aa453a7834329a39e`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-18-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-18-cortex-selfcheck.md) · `bc3ce85eb1cd588a752f8e785ce1ba92a405515c`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-18-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-18-dehydrated-report.md) · `a929fa8548b89594aa378bb8f0c11ac8c9350cb1`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-19-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-19-cortex-selfcheck.md) · `18f86a26fcf3e04f18bfd263d70210f8838b79b9`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-19-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-19-dehydrated-report.md) · `daeaee9d80e74141dfdb3db17308f29f076e495e`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`RESEARCH/daily/2026-12-20-cortex-selfcheck.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-20-cortex-selfcheck.md) · `7c29f0669a7ca990b6cebbffbe801a77b87d1744`
+  - CURRENT_DAY_INPUT — Read original Day20 source and attach scoped relations below; local control/documentary result, not deployment
+- [`RESEARCH/daily/2026-12-20-dehydrated-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/daily/2026-12-20-dehydrated-report.md) · `698bf903be9ce7a1068b10d41d4eaf4a6c419bf3`
+  - CURRENT_DAY_INPUT — Read original Day20 source and attach scoped relations below; local control/documentary result, not deployment
+- [`RESEARCH/monthly/2026-11-cognitive-architecture-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/monthly/2026-11-cognitive-architecture-review.md) · `f585ee11a39bbb57d2b89a9b5f0392288b2b1d04`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/weekly/2026-W49-alignment-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/weekly/2026-W49-alignment-report.md) · `db91712cdbf7b9032ad940e0f22b4f77b08c5f16`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/weekly/2026-W49-reference-audit.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/weekly/2026-W49-reference-audit.md) · `f1bbf70f59fa6b5a9be469c7bf516a8c7ced5999`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/weekly/2026-W50-alignment-report.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/weekly/2026-W50-alignment-report.md) · `dcb9dc1e316790fd35fab143a11ed70598252d8d`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/weekly/2026-W50-reference-audit.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/RESEARCH/weekly/2026-W50-reference-audit.md) · `55e65203b77574c16bf6266292cfa7461e34cf61`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-01-a1-month-start-source-custody.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-01-a1-month-start-source-custody.md) · `5832c51ca40dbc25c3c7f6d8a69e519ee4b53d59`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-01-a2-month-start-relations-preview.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-01-a2-month-start-relations-preview.md) · `f3597ba2d6d59ea5f92b1d402f6f28f511f25a36`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-02-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-02-a1-source-content-review.md) · `e6a6d4558f3d9e2f17e4e551b3f0e762c121e674`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-02-a2-month-relations-preview.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-02-a2-month-relations-preview.md) · `48743538adbfaccf13b0afe009528b0f3c7e4190`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-03-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-03-a1-source-content-review.md) · `f92c38640af658d4775d37983025667b118bd840`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-03-a2-month-relations.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-03-a2-month-relations.md) · `ef354b623d659530931806277bc8e13c387fcea4`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-04-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-04-a1-source-content-review.md) · `9606feb29819fee93f95325f0555e06012ebeea2`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-04-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-04-a2-month-content-review.md) · `5151eb1e04b29de74bee423eaaa3491f79e455d6`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-05-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-05-a1-source-content-review.md) · `3187c43d122137092b04a83d5feb64d090f69ff5`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-05-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-05-a2-month-content-review.md) · `8ab99e8edfdf3e021bd430746ccfe0ec12109dac`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-06-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-06-a1-source-content-review.md) · `d38133c61cb13fffd7a65ae06dad105cdfa87bc1`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-06-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-06-a2-month-content-review.md) · `4de2519a4457cf0f5faac91df55e04f1f7d434d6`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-07-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-07-a1-source-content-review.md) · `547771772955fdc8b29e25a8992ff1f04b13e9ba`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-07-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-07-a2-month-content-review.md) · `b329f961279a9d459818b8c80c3715ebf602cdd9`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-07-d7-periodic-as-of.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-07-d7-periodic-as-of.md) · `b337b073aef0b453927e4586927eb21f171da955`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-08-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-08-a1-source-content-review.md) · `9f3c2cd42663990e7e3356bf6dece8da0c75bc2b`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-08-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-08-a2-month-content-review.md) · `6d72a9fba59caef25b4dbfc859ed7ceaf7b77a6c`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-09-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-09-a1-source-content-review.md) · `a2d6299b0061721fe583b86e200f7214b632f6ec`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-09-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-09-a2-month-content-review.md) · `ae46c36caf5ba8f8f267a112e892d705b9f3cccf`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-10-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-10-a1-source-content-review.md) · `3f8ff994c37d1b070b1a152bd1a8ecfc89879d1f`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-10-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-10-a2-month-content-review.md) · `aef7acb1a82e901e39e820a69529f85046795c17`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-10-d10-periodic-as-of.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-10-d10-periodic-as-of.md) · `58b72f94ee79a134486fc6126d12be6a294717e0`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-11-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-11-a1-source-content-review.md) · `474ba4888c92f628b9b6468bc3054930e7419166`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-11-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-11-a2-month-content-review.md) · `d5f0513102ea26d2377c0a83e244101a1cf27ff7`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-12-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-12-a1-source-content-review.md) · `4a5c4f09a182fb1b9d33c5a137d8d7f8cda0ebc2`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-12-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-12-a2-month-content-review.md) · `b28709d8ab6f2a19ff5fc9dd4d462b418e1e4eab`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-13-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-13-a1-source-content-review.md) · `f6264fe0e22f41fe3306ce8f0fc9cb017a7de123`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-13-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-13-a2-month-content-review.md) · `6e3d3cddff10d89d65fa152151af859ffd335fdd`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-14-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-14-a1-source-content-review.md) · `d472ca7f6f66fabab9959583cdbfecba5bcacd43`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-14-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-14-a2-month-content-review.md) · `d2f312560914249c78c27e1d4d8fccee5d2858c9`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-15-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-15-a1-source-content-review.md) · `c5f0b41463c38b8b9f6b1100a872883be7d1de45`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-15-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-15-a2-month-content-review.md) · `cf5e865bfe5412c24894effcdae62a61c0be0d93`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-15-d14-dec01-14-pattern-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-15-d14-dec01-14-pattern-review.md) · `40e8b4c8a0f3ec870620261e83bb47429e346ed5`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-16-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-16-a1-source-content-review.md) · `f9cc21194f09acef04d406c175ae3406a66d61d2`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-16-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-16-a2-month-content-review.md) · `9905c1934306de05b1bdac9ea4183fa66709b7d0`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-17-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-17-a1-source-content-review.md) · `f741eaac029c9e6d586aaaf9112afff66096537a`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-17-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-17-a2-month-content-review.md) · `d9c70e14e6c9c4bf2fe0fae365f9ea9984be58ac`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-18-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-18-a1-source-content-review.md) · `5c333dc53df34ad9eb0a6c5ea2844b7e24ba7aac`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-18-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-18-a2-month-content-review.md) · `e27314ad412a8b73560d785249445474b601c7d2`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`historical-audits/2026-12/2026-12-19-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-19-a1-source-content-review.md) · `568fa7b186758f36e7065669ca08239f5cf736af`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-19-a2-month-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-19-a2-month-content-review.md) · `a9a6c3198647d7e33f13810aa07b1ff459cdedd7`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-20-a1-source-content-review.md`](https://github.com/lostlight530/reflective-continuum/blob/8e34b6fda833c6f7657a2389db8417e60be757e1/historical-audits/2026-12/2026-12-20-a1-source-content-review.md) · `685d65aa5c9e73a9e08d850480770946ff2c4256`
+  - DEPENDENCY_VERIFIED — Original A1 file byte identity matched fresh main and its actual merge before this A2 began
+
+## Validation and limitations
+
+- Earlier pinned checks: 11 validator/scope tests from separate A1 local read; Native packet describes 33 local tests and 100 fixture iterations on its own base. Their status is retained at original environment and revision; this A2 does not rerun them
+- This A2 independently reread the exact A1 blob, refreshed current source identities, and reconciled month relationships. Original A2 CI, merge and latest-main retention are separate future verification gates
+- No independent third-party certification, production adoption, new external execution, W51 settlement, D30, or natural-month final asserted
