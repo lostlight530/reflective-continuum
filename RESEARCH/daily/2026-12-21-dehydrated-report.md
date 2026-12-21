@@ -10,4 +10,6 @@ Environment: CPython 3.12.16; SQLite 3.55.0; same process, separate URI-scoped s
 
 An earlier local control at 2026-12-21T03:21:37Z reproduced the Dec20 same-URI close/reopen observation, separately: when all handles closed, reopening the same named URI produced an empty store and a different digest. That is replication of a named-memory condition, not the new distinct-URI result.
 
+Retained repeatability: the separate same-URI close/reopen control reproduced the earlier observation. The new two-store discrimination used one fixture pair; a separate rerun of that pair was `NOT_EXECUTED`. Rejected-ingest and rollback controls were not exercised; native entropy and phase values were `NOT_RETAINED` for this fixture.
+
 Initial digest equality is evidence about state bytes in the named snapshot scope, not instance continuity. No rejected ingestion, rollback, external authority, cross-process retention or production transition was exercised by the new fixture. Drift is `NOT_COMPUTED`; independent replication by another environment is unclaimed. No production state was changed.
