@@ -31,3 +31,11 @@ class ObserverTests(unittest.TestCase):
         with self.assertRaises(sqlite3.IntegrityError):
             observer.process_input("a", "content", [("missing", "a", "rel")])
         self.assertEqual(self.db.get_all_nodes(), [])
+
+    def test_entropy_threshold_rejects_invalid_config_and_override(self):
+        for value in ('0.5', True, float('nan'), float('inf'), -1.0):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                RuleConfig(entropy_threshold=value)
+            with self.subTest(override=value), self.assertRaises(ValueError):
+                CortexObserver(self.db, RuleEngine(), entropy_threshold=value)
+        self.assertTrue(CortexObserver(self.db, RuleEngine(), entropy_threshold=1.0).process_input('valid', 'content', []).accepted)

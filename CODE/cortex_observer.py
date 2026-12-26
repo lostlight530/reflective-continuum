@@ -5,7 +5,7 @@ from typing import Callable
 
 from .continuum_db import GraphDB
 from .entropy_analyzer import calculate_topological_entropy, check_phase_boundary, compute_pagerank
-from .reflective_validator import RuleEngine
+from .reflective_validator import RuleEngine, validate_entropy_threshold
 
 Reflector = Callable[[int, GraphDB, int], None]
 
@@ -32,8 +32,7 @@ class CortexObserver:
         self.entropy_threshold = self.rules.config.entropy_threshold if entropy_threshold is None else entropy_threshold
         if not isinstance(self.max_depth, int) or not 1 <= self.max_depth <= 100:
             raise ValueError("max_depth must be within 1..100")
-        if not isinstance(self.entropy_threshold, (int, float)) or self.entropy_threshold < 0:
-            raise ValueError("entropy_threshold must be non-negative")
+        validate_entropy_threshold(self.entropy_threshold)
         self.reflector = reflector
         self.current_depth = 0
         self.phase = "LIQUID"

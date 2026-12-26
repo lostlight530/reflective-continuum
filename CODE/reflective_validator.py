@@ -1,9 +1,15 @@
 """Explicit validation configuration; prose ADRs are not executable policy."""
 from __future__ import annotations
 import ast
+import math
 import sys
 from dataclasses import dataclass
 from typing import Any
+
+
+def validate_entropy_threshold(value: float) -> None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0 or value > sys.float_info.max or not math.isfinite(value):
+        raise ValueError("entropy_threshold must be finite and non-negative")
 
 
 @dataclass(frozen=True, slots=True)
@@ -15,8 +21,7 @@ class RuleConfig:
     def __post_init__(self) -> None:
         if not 1 <= self.max_reflection_depth <= 100:
             raise ValueError("max_reflection_depth must be within 1..100")
-        if self.entropy_threshold < 0:
-            raise ValueError("entropy_threshold must be non-negative")
+        validate_entropy_threshold(self.entropy_threshold)
         if not 1 <= self.max_content_chars <= 1_000_000:
             raise ValueError("max_content_chars is out of bounds")
 
