@@ -92,4 +92,9 @@ A useful unexecuted counterexample pairs an empty graph with a one-node graph, t
 
 The iteration stops either when the L1 score delta meets `tol` or when `max_iterations` is exhausted. The public function returns only the normalized mapping, not a `converged` flag or residual. A bounded iteration count must not be described as independently certified convergence. For a negative fixture, vary relationship labels while preserving source/target pairs, and compare stored edge counts with the rank-projection inputs. This is a static source-derived design, not executed here.
 
+> **2026-12-27 revision clarification / 版本澄清** — The original observation below reflects pre-repair source and is retained as historical reasoning, not the current configuration contract; see [PR #796](https://github.com/lostlight530/reflective-continuum/pull/796) and [fixed revision](https://github.com/lostlight530/reflective-continuum/commit/7a6251513e31b7566af4a3fead723c0faac25713)
+> **中文：** 下述修复前的历史观察保留原文，不代表当前配置合同；修复事实以 PR #796 与固定提交为准
+> **Current constructor gate / 现行构造门禁：** `RuleConfig.__post_init__` and `CortexObserver.__init__` now call the same `validate_entropy_threshold` predicate from `CODE/reflective_validator.py`, including explicit override values; bool, non-numeric, NaN/Inf, negative values and numbers above `sys.float_info.max` are rejected at construction. This does not establish complete type/schema validation of depth/count fields, nor change other functions' independent thresholds or prove scientific convergence
+> `RuleConfig` 与 `CortexObserver` 的构造阶段共用熵阈值验证函数，包括显式覆盖值；布尔、非数值、非有限值、负数和超浮点上限的数值均拒绝；不据此宣称深度、计数类型或其他阈值函数已完成全面验证，也不证明科研收敛
+
 `RuleConfig` validates its numeric entropy threshold for negativity, but does not check finiteness at construction; `check_phase_boundary` rejects non-finite thresholds when the value reaches the analysis function. Record the actual rejection point when discussing invalid configurations.
