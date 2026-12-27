@@ -324,7 +324,7 @@ h2 {
   border-top: 1px solid rgba(0, 255, 65, 0.2);
   text-align: center;
   font-size: 0.8rem;
-  opacity: 0.4;
+  color: #a6d6b2;
 }
 
 [lang="zh"] { display: none; }
@@ -482,14 +482,21 @@ h2 {
 }
 
 [data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 560ms cubic-bezier(.2,.7,.2,1), transform 560ms cubic-bezier(.2,.7,.2,1);
-  transition-delay: var(--reveal-delay, 0ms);
+  /* Content is visible before, during and after progressive enhancement. */
+  opacity: 1;
 }
 
 [data-reveal].is-visible {
-  opacity: 1;
+  animation: reveal-settle 560ms cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes reveal-settle {
+  from { transform: translateY(8px); }
+  to { transform: none; }
+}
+
+[data-reveal]:focus-within {
+  animation: none;
   transform: none;
 }
 
@@ -527,6 +534,7 @@ h2 {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
 
   .phase-card,
@@ -658,6 +666,7 @@ body.show-zh .rc-nav [lang="zh"]{display:inline}
 </div>
 <button class="lang-toggle" type="button" id="rcLanguage" aria-label="Switch language to Chinese">[ZH]</button>
 </nav>
+<main id="main-content">
 
 <header class="rc-hero"><aside class="rc-boot"><div class="boot-seq">
   <div class="boot-line">> BOOT_SEQUENCE: REFLECTIVE_CONTINUUM_INIT</div>
@@ -1024,13 +1033,14 @@ body.show-zh .rc-nav [lang="zh"]{display:inline}
   </div>
 </div>
 
+</main>
 <a href="#top" class="rc-top"><span lang="en">Back to top ↑</span><span lang="zh">返回顶部 ↑</span></a>
-<div class="footer">
+<footer class="footer">
   <span lang="en">Graph Observation Reference · Python Standard Library + SQLite · Evidence-Bounded Claims</span>
   <span lang="zh">图观测参考实现 · Python 标准库 + SQLite · 证据范围内的声明</span>
   <br>
-  <span style="opacity:0.5;">lostLight · 2026</span>
-</div>
+  <span>lostLight · 2026</span>
+</footer>
 
 </div>
 
@@ -1056,14 +1066,7 @@ body.show-zh .rc-nav [lang="zh"]{display:inline}
     progress.style.transform = `scaleX(${value})`
   }
 
-  revealTargets.forEach((node, index) => {
-    node.dataset.reveal = ''
-    node.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 45}ms`)
-  })
-
-  if (reduced) {
-    revealTargets.forEach(node => node.classList.add('is-visible'))
-  } else {
+  if (!reduced && typeof IntersectionObserver === 'function') {
     const observer = new IntersectionObserver((entries, io) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return
@@ -1071,7 +1074,10 @@ body.show-zh .rc-nav [lang="zh"]{display:inline}
         io.unobserve(entry.target)
       })
     }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' })
-    revealTargets.forEach(node => observer.observe(node))
+    revealTargets.forEach(node => {
+      node.dataset.reveal = ''
+      observer.observe(node)
+    })
   }
 
   phaseCards.forEach(card => {
