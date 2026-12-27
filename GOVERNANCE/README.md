@@ -4,6 +4,14 @@ Calibration: 2026-09-17
 
 `GOVERNANCE/` is the repository-native maintenance/control-plane entry point. It routes public maintenance, independent review, retained governance design material, and memoryless Independent GPT recovery without replacing implementation, evidence contracts, research content, or private producer-side task controls.
 
+## Read by role / 按职责阅读
+
+| Route / 路径 | Existing sections / 现有章节 |
+| --- | --- |
+| Current authorities / 当前权威 | [Current control-plane surfaces](#current-control-plane-surfaces) · [Authority rule](#authority-rule) |
+| Maintenance boundary / 维护边界 | [Separation](#separation) |
+| Delivery / 交付 | [Delivery rule](#delivery-rule) |
+
 ## Current control-plane surfaces
 
 - `MAINTENANCE.md` — canonical public maintenance contract.
