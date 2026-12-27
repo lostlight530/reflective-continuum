@@ -6,6 +6,14 @@ Scope: repository-local maintenance recovery, independent review handoff, reconc
 
 This directory is the public handoff point for a memoryless Independent GPT reviewer. It is deliberately smaller than the repository's native research system and does not replace research, implementation, evidence, reviewer-state semantics, or private Jules task controls.
 
+## Read by role / 按职责阅读
+
+| Route / 路径 | Existing sections / 现有章节 |
+| --- | --- |
+| Start here / 从这里开始 | [Recovery order](#recovery-order) · [Repository map](#repository-map) |
+| Evidence and boundaries / 证据与边界 | [Evidence boundaries](#evidence-boundaries) |
+| Review and delivery / 复核与交付 | [Maintenance decision](#maintenance-decision) · [Delivery discipline](#delivery-discipline) |
+
 ## Recovery order
 
 Recover current state from current merged `main` first. For the maintenance subject under review, use the most specific current repository contract. Dated maintenance records and historical audits are point-in-time evidence for their own windows.
