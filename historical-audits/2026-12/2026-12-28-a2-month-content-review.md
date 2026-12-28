@@ -153,3 +153,9 @@ The current review rechecks the accepted A1 and the relevant source relationship
 ## Acceptance boundary
 
 The numeric additions gate measures the original PR, not research quality. Delivery, service checks, execution validation and scientific acceptance remain separate. Missing evidence remains unknown; unchanged sources are inherited relationships, not repeated experiments.
+
+## Later evidence — 2026-12-28 Asia/Shanghai
+
+R1 separates database rollback from observer and reflector effects. R2 can read a named state without resolving the attempted input. To link the two would require a common store and transition identity; a shared timestamp is insufficient. The weekly reports do not supply that missing causal link.
+
+Readback at `764472c8095026abc31847f489aa35a33c77bfa4`: [#806](https://github.com/lostlight530/reflective-continuum/pull/806), [#807](https://github.com/lostlight530/reflective-continuum/pull/807). These later deliveries extend the evidence available after the cutoff, not the original register or execution credit. The original ordering remains PARTIAL; no independent rerun is claimed.
