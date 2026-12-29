@@ -47,9 +47,9 @@ PageRank 校验节点、边和配置，并对来源/目标相同的边对去重�
 
 `RuleConfig` 是可执行策略；内容和标识符会被显式校验；Python 源码检查使用 AST 与当前解释器的标准库模块集合；ADR 文本是文档，不是运行时配置；
 
-`CortexObserver.process_input` validates caller data and performs accepted database ingestion inside one SQLite savepoint. Policy rejection returns a structured `ProcessResult`; unexpected database, reflector and programming exceptions propagate, with tentative SQLite mutations rolled back. **SQLite rollback does not guarantee restoration of the observer object's `phase/current_depth` fields on unexpected exceptions, or compensation of reflector side effects.** Above the configured entropy threshold, an optional reflection hook runs at most once per depth before recomputation. Exhausting the bound rejects and rolls back the local database changes.
+`CortexObserver.process_input` validates caller data and performs accepted database ingestion inside one SQLite savepoint. Policy rejection returns a structured `ProcessResult`; unexpected database, reflector and programming exceptions propagate after attempted rollback. A valid active savepoint is required for rollback; caller hooks must avoid connection-level commits/rollbacks and use noncommitting tentative writes. Releasing an inner savepoint does not commit an enclosing transaction. **SQLite rollback does not guarantee restoration of the observer object's `phase/current_depth` fields on unexpected exceptions, or compensation of reflector side effects.** Above the configured entropy threshold, an optional reflection hook runs at most once per depth before recomputation. Exhausting the bound rejects and rolls back the local database changes.
 
-`CortexObserver.process_input` 校验调用者数据，并在 SQLite 保存点作用域内写入；策略拒绝返回结构化 `ProcessResult`，意外的数据库、反射回调与程序错误会继续抛出，同时回滚保存点内的 SQLite 改动；**这不保证异常路径上的 `phase/current_depth` 对象字段被恢复，也不会补偿回调已产生的外部副作用**；超过配置熵阈值后每层最多调用一次反射钩子，耗尽深度则拒绝并回滚本地数据库修改；
+`CortexObserver.process_input` 校验调用者数据，并在 SQLite 保存点作用域内写入；策略拒绝返回结构化 `ProcessResult`，意外的数据库、反射回调与程序错误会在尝试回滚后继续抛出；回滚必须依赖实际有效的保存点，回调须避免连接级提交或回滚，并通过非提交方式写入暂态数据；内层保存点释放不代表外层事务已提交；**这不保证异常路径上的 `phase/current_depth` 对象字段被恢复，也不会补偿回调已产生的外部副作用**；超过配置熵阈值后每层最多调用一次反射钩子，耗尽深度则拒绝并回滚本地数据库修改；
 
 ## Task entrypoints | 任务入口
 
