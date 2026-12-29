@@ -77,6 +77,8 @@ The procedure fails closed when the compared versions, query, PageRank configura
 - `REJECTED_FROM_INGESTION` != source falsification
 - selfcheck pass != historical health
 - lexical top-result stability != semantic equivalence
+- selected-version content equality != equality of the full FTS ranking corpus
+- FTS table accessibility != posting-list integrity
 - repeated snapshot digest != durable memory
 - source reachability != proposition support
 
@@ -89,3 +91,11 @@ This method bounds evidence strength. It does not make the repository an alignme
 A returned `ProcessResult(accepted=True)` is evidence only that node/content validation and local transaction flow accepted the signal. It is **not** evidence that the proposition described in `content` is supported by a source.
 
 A `compute_semantic_delta(...)=False` result can arise when **both FTS5 searches return no top match**. It therefore does not support a statement of semantic stability, even if both graph versions are otherwise non-identical. Likewise `compute_structural_delta` does not inspect edge-only changes. When evaluating an "alignment" claim, name the proposition and source-support surface independently of these two local signals; retain a `SOURCE_CLAIM_MISMATCH` or `UNRESOLVED` disposition where appropriate.
+
+## Isolate retrieval-corpus effects before attributing drift / 检索语料控制
+
+A paired comparison should keep the selected node and edge rows fixed, record the whole index's row/version population, and compare each version's ordered MATCH results for the identical quoted query. Vary only nonselected-version documents as a negative control for content modification; if the chosen result changes while selected-version digests remain equal, the observation supports corpus-dependent ranking rather than an attributed change in the selected graph. Next, hold the index corpus fixed and change one target's content to separate the content intervention from retrieval context. A no-hit/no-hit result and a one-hit/one-hit identical ID are different retrieval conditions despite their equal boolean comparison.
+
+See [ADR-003](../ADR/ADR-003.md) for the revision-bound corpus counterexample and [ADR-008](../ADR/ADR-008.md) for the separately observed selfcheck blind spot. The latter uses a deliberately broken synthetic index and is not a claim of a real historical indexing failure.
+
+以版本内内容和全索引语料作为两个控制变量，而非把版本摘要视作检索语料冻结；先保持被比较版本不变，仅改变其他版本文档，记录摘要与排序，再单独改变目标内容并重复同一查询；检索观测不能取代独立来源对命题的支持，具名自检也不能取代真实 MATCH 结果核验
