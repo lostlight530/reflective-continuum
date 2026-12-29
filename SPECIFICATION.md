@@ -68,7 +68,7 @@ The lexical result is not an embedding/general semantic-equivalence measure.
 
 ### `CODE/reflective_validator.py`
 
-`RuleConfig` and `RuleEngine` define executable local validation policy. ADR prose does not become runtime configuration.
+`RuleConfig` and `RuleEngine` define executable local validation policy. ADR prose does not become runtime configuration. The entropy threshold has explicit finite/nonnegative validation; the separate depth/count range predicates are not comprehensive strict integer schema checks. Observer construction applies its own depth type check (see [ADR-007](ADR/ADR-007.md)).
 
 The standard-library import-root check is not a sandbox or behavioral proof.
 
@@ -125,7 +125,7 @@ Synthetic/test transitions and operational transitions are distinct evidence cla
 
 ## Analysis contract
 
-PageRank requires a declared valid graph. `GraphDB.get_all_edges` exposes only source/target pairs; distinct relationship labels between the same endpoints are indistinguishable for `compute_pagerank` and duplicate pairs are collapsed. The iteration loop stops on the declared tolerance or after `max_iterations`; it does not report an independent convergence certificate. Entropy normalizes finite non-negative scores and reports nats, and zero entropy alone cannot distinguish an empty score collection from a singleton normalized distribution.
+PageRank requires a declared valid graph. `GraphDB.get_all_edges` exposes only source/target pairs; distinct relationship labels between the same endpoints are indistinguishable for `compute_pagerank` and duplicate pairs are collapsed. The iteration loop stops on the declared tolerance or after `max_iterations`; it does not report an independent convergence certificate. A one-iteration two-node control returned normalized scores despite a large independently measured next-update residual (see [ADR-005](ADR/ADR-005.md)). Entropy normalizes finite non-negative scores and reports nats, and zero entropy alone cannot distinguish an empty score collection from a singleton normalized distribution.
 
 A phase threshold is a local policy condition, not a physical/cognitive phase theorem.
 

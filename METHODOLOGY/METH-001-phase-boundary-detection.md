@@ -57,6 +57,7 @@ Evaluate the repository's configured graph-entropy boundary for one declared gra
 5. Compute Shannon entropy in nats over the normalized rank values.
 6. Compare the entropy with the declared threshold through `check_phase_boundary()`.
 7. Record the graph/version identity, rank distribution or reproducible snapshot identity, entropy value, threshold, and boolean boundary result.
+8. If making an iteration-convergence claim, independently evaluate one more PageRank update over the same projected adjacency and record the norm of the difference, as the public function returns no convergence status.
 
 ## Outputs
 
@@ -98,3 +99,9 @@ The iteration stops either when the L1 score delta meets `tol` or when `max_iter
 > `RuleConfig` 与 `CortexObserver` 的构造阶段共用熵阈值验证函数，包括显式覆盖值；布尔、非数值、非有限值、负数和超浮点上限的数值均拒绝；不据此宣称深度、计数类型或其他阈值函数已完成全面验证，也不证明科研收敛
 
 `RuleConfig` validates its numeric entropy threshold for negativity, but does not check finiteness at construction; `check_phase_boundary` rejects non-finite thresholds when the value reaches the analysis function. Record the actual rejection point when discussing invalid configurations.
+
+### Residual and projection controls / 残差与图投影对照
+
+The worked cases in [ADR-005](../ADR/ADR-005.md) establish three separately observed facts at `781a0470df086508e98b8fde212d04598380c165`: one bounded iteration may return normalized scores with a high independently computed residual; changed relationship labels can alter a stored graph digest while preserving the rank projection; an equal entropy threshold does not trigger the strict boundary. Report each with its respective adjacency, configuration and metric rather than converting all into a single stability result. The earlier unexecuted examples remain historical descriptions of experimental design.
+
+若需判断迭代误差，应对完全相同的投影实施一次独立更新，并比较 L1 差值；若需讨论全关系结构，应记录标签与端点组成的实际三元组，而不是只依赖节点映射或去重边集合；若需解释控制边界，应记录阈值和参与比较的实际浮点值，不能把通过的数值门禁理解为语义、认知或长期收敛
