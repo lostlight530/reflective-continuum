@@ -10,6 +10,8 @@ Not archived here:
 - current external-maintenance procedure/templates
 - the current maintenance entry point `RESEARCH/monthly/2026-09-13-full-sop-reconciliation.md`
 
+- [Research and Maintenance History Index / 科研与维护历史索引](RESEARCH_MAINTENANCE_HISTORY_INDEX.md) — February–November 2026 navigation / 2026年2月至11月导航
+
 ## Archive classes
 
 1. `01-corrections-and-errata/` — dated corrections to prior interpretations or evidence identity
