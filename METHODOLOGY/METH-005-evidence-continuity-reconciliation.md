@@ -201,4 +201,12 @@ Repository-snapshot reconciliation is documentary evidence handling. It does not
 
 `GraphDB.snapshot_digest(version)` selects nodes and edges for one version but hashes a JSON object containing the selected rows **without the version field itself**. Thus equal content in version 1 and version 2 can yield equal digests even within one database. A content digest is not a version locator, connection identity, or evidence that the graph survived between executions.
 
-For a valid comparison retain the separate tuple `(database identity, connection/run, Git revision, graph version, fixture origin, snapshot digest)`. A second fresh `GraphDB()` holding the same fixed fixture satisfies content repeatability but not persistence linkage. This extends the existing distinction between same logical date, same content and same durable store; it does not manufacture missing historical execution.
+For a valid comparison retain the separate tuple `(database identity, connection/run, Git revision, graph version, fixture origin, snapshot digest)`. A second fresh `GraphDB()` holding the same fixed fixture satisfies content repeatability but not persistence linkage. Even a named shared-memory URI requires evidence of its live overlapping connection lifetime to support continuity. This extends the existing distinction between same logical date, same content and same durable store; it does not manufacture missing historical execution.
+
+## Reconciliation by store lifetime / 存储生命周期对账
+
+Use separate coordinates for represented content, graph version, store address, storage mode, process/connection lifetime, and actual readback. For default memory stores compare independent connections by writing a distinct sentinel only to one; equality of initial digest followed by divergent readback demonstrates independence. For a named shared-memory URI, retain a live anchor, open a second connection, observe the known sentinel, then close all connections and reopen the same URI. This isolates overlapping visibility from persistence after the final close.
+
+Both negative controls were executed at `781a0470df086508e98b8fde212d04598380c165`; [ADR-010](../ADR/ADR-010.md) records the actual observations. A named filesystem store would require a different reopen test after committing and closing the writer; it was not exercised by these memory controls. None of these current synthetic observations retrospectively establishes a connection between historical R1 and R2 stores.
+
+用状态地址、存储模式与真实生命周期取代单纯名称匹配；临时共享内存可在并存连接期间支持读取，但不能在最后关闭后继续存在；文件持久化应另行在复制或临时库验证实际提交和重开后的数据，旧运行缺失的身份收据不能由新夹具代填
