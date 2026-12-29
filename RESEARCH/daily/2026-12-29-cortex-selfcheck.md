@@ -13,3 +13,7 @@ Two fresh named memory fixtures retain their respective anchor connections; both
 | file:dec29-rel-y?mode=memory&cache=shared | 2026-12-28T16:17:30.636782+00:00 | 2 / 1 | true / true | OBSERVED_NONEMPTY_STATE | true |
 
 All ten check booleans true, no error (foreign_keys, fts5, integrity, rule_engine, initialization per store). Both reader searches returned b. Three diagnostic assertions passed. The x digest `2b134a9c4069c9a86dc22a23da94ac9b288b5527e8e4a19d53560dd4aad3256f` differs from y `ec1b2f66c76da1d4ff07e72c6dd911853800537057a84b888270abb0e453908b`; exact labels read back as x vs y. The checker is healthy within local check scope, not proof of identical relation content. Identity holds only within each anchored fixture, not across their equal counts or R1/R2. No source truth, cross-day continuity, physical durability, production drift or independent scientific replication. Full repository suite NOT_EXECUTED; December MONTH_OPEN.
+
+## Dated clarification — 2026-12-29
+
+Operational drift: `NOT_COMPUTED` — no comparable operational state was acquired; equal-count anchored local fixtures are not cross-day persistence evidence. This clarifies the original bounded receipt; no new execution or measurement is asserted.
