@@ -6886,3 +6886,16 @@ NATIVE_MODIFICATION_NOTE: append only R5 month owner; original Jules R1/R2, R3/R
 - Verified operational drift, structural integrity, phase/health, or fully executable test-pass: NOT_ESTABLISHED
 - Static doctrine, specification, reference implementation, persistent databases, prior daily/weekly files: UNMODIFIED
 - No new AGI cognition capability, runtime health or proven reliability claimed
+
+## Retrospective delivery identity reconciliation — 2026-12-29
+
+The October evidence record is retained as written. A document-path count is not a count of independent deliveries. The original Daily for October 22 is separately evidenced by [PR #507](https://github.com/lostlight530/reflective-continuum/pull/507); no separately identified October 22 independent A1 or A2 delivery was found in the inspected merged-PR history. Its material is included as the N−1 input in October 23 A1 [PR #509](https://github.com/lostlight530/reflective-continuum/pull/509) and A2 [PR #510](https://github.com/lostlight530/reflective-continuum/pull/510); those remain October 23 deliveries.
+
+| Logical date | Independent delivery | Actual merged identity | Retained owning surface |
+| --- | --- | --- | --- |
+| 2026-10-29 | A1 [PR #542](https://github.com/lostlight530/reflective-continuum/pull/542) | [`128520ac64c3a45181eb81a91237d26ea2195d8b`](https://github.com/lostlight530/reflective-continuum/commit/128520ac64c3a45181eb81a91237d26ea2195d8b) | This monthly file, in-place |
+| 2026-10-29 | A2 [PR #544](https://github.com/lostlight530/reflective-continuum/pull/544) | [`b2a099f90f7aef39b37482292d75820672fa0304`](https://github.com/lostlight530/reflective-continuum/commit/b2a099f90f7aef39b37482292d75820672fa0304) | This monthly file, in-place |
+| 2026-10-30 | A1 [PR #547](https://github.com/lostlight530/reflective-continuum/pull/547) | [`ae8d0f7ff33ca821f3b02bf0f135cd3054863a86`](https://github.com/lostlight530/reflective-continuum/commit/ae8d0f7ff33ca821f3b02bf0f135cd3054863a86) | `historical-audits/2026-10/2026-10-30-a1-gas-source-review.md` |
+| 2026-10-30 | A2 [PR #548](https://github.com/lostlight530/reflective-continuum/pull/548) | [`3bca52d196518bb66c7cafcabf212175ec160c2b`](https://github.com/lostlight530/reflective-continuum/commit/3bca52d196518bb66c7cafcabf212175ec160c2b) | This monthly file, in-place |
+
+The November 1 [successor retention reconciliation](https://github.com/lostlight530/reflective-continuum/blob/514a5a494e8f63e2a6170ecc073307d246127eb2/historical-audits/01-corrections-and-errata/2026-11-01--a2-successor-retention-and-acceptance--reconciliation.md), including the cleanup recorded in [PR #555](https://github.com/lostlight530/reflective-continuum/pull/555), concerns the October 31 original A2 period; it adds no November A2 delivery. This later cross-check establishes documentary delivery identity only, not a replay, new independent observation, or acceptance of historical scientific claims.
