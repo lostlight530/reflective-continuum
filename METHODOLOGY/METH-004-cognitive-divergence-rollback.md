@@ -83,9 +83,3 @@ Verified rollback means the tentative SQLite changes in the active savepoint wer
 For a validation-triggered `_RejectedInput`, the savepoint is rolled back, the handler resets `CortexObserver.phase` and `current_depth`, and a rejected result is returned. For **unexpected exceptions** from the reflector, SQLite operation or programming path, `GraphDB.savepoint` attempts to roll back its tentative database mutation and reraises, but `process_input` does not restore the observer fields in that exception path.
 
 A precise rollback statement must therefore name the object: `SQLITE_SAVEPOINT_MUTATIONS_ROLLED_BACK` does not entail `OBSERVER_FIELDS_RESTORED`, `CALLBACK_SIDE_EFFECTS_COMPENSATED` or `SOURCE_PROPOSITION_FALSE`. A negative test should force a reflector exception after the phase is changed, retain before/after database digest and object state, and confirm the exception is not re-labelled as successful reflection. No such test is claimed executed here.
-
-### A failed compensation attempt is not restored state / 回滚指令失败
-
-The two reflector controls in [ADR-002](../ADR/ADR-002.md) were actually run on CPython 3.12.16 and SQLite 3.55.0 at `781a0470df086508e98b8fde212d04598380c165`. The cooperative callback preserved the original exception and database digest but not observer fields; the committing callback lost the active savepoint, raised an SQLite rollback error and left tentative rows present. In neither case was a whole-system rollback established. Keep the original historical statement above as the earlier test-design scope; these are new local synthetic observations rather than an independent replay of any earlier incident.
-
-补充的反例表明，回滚指令已发出、回滚成功、数据库前后状态相等以及对象恢复是四个不同判断；如果回滚失败，必须以真实读回为准，不得自动重试或声称已恢复

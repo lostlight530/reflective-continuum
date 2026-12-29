@@ -88,11 +88,3 @@ This method measures one local transaction/observer path. It does not establish 
 `CortexObserver.process_input` places node/edge writes inside `GraphDB.savepoint`. On expected `_RejectedInput`, it resets `phase` and `current_depth` and returns a rejected `ProcessResult`. On a different exception (for example from a caller-supplied `reflector`), the savepoint context rolls back database changes, but the outer function **only catches `_RejectedInput`**, so the in-memory observer fields are not necessarily reset.
 
 Thus test two independent postconditions: (1) database rows match the pre-savepoint snapshot, and (2) observer fields match the pre-attempt values. Only the first follows when the savepoint remains active and its rollback succeeds; a callback that commits the connection can invalidate that premise. A third postcondition, compensating effects executed by a reflector, is not implemented at all. Do not convert local transaction rollback into an atomic cognitive-state transition or external-effect guarantee.
-
-### Transaction-aware reflector comparison / 事务边界对照
-
-Use a pre-state containing one base node and set the threshold to zero so a second unlinked node enters `GASEOUS`. Compare a reflector that writes with `commit=False` before raising an intentional exception against one that uses the default committing insert. Retain node IDs, digest, observer phase/depth, exception type and actual transaction state. Also test a normal acceptance nested inside a caller-controlled outer savepoint, then roll back the outer savepoint.
-
-The observed cases at `781a0470df086508e98b8fde212d04598380c165` are recorded in [ADR-002](../ADR/ADR-002.md) and [ADR-004](../ADR/ADR-004.md); they distinguish normal rollback, rollback failure and acceptance without final outer commit. Batch interruption has its separate wrapper case in [ADR-006](../ADR/ADR-006.md).
-
-复验时应把回调是否终止事务与外层事务是否存在作为独立条件；前后对照保留节点、摘要、异常及对象字段，不以单一通过值替代真实回滚结果；批次包装器还需区分单信号接受和整体汇总
