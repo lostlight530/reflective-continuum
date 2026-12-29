@@ -52,3 +52,17 @@ Navigation only: retained public research and maintenance evidence, not an opera
 - 11/01 [successor correction](01-corrections-and-errata/2026-11-01--a2-successor-retention-and-acceptance--reconciliation.md) 归10/31原 A2；11月月报为12月后验，未观测原始月度执行 / The later correction belongs to October; the November monthly review does not establish original execution
 - 10月周度缺口与后续恢复 / October weekly gap and recovery：[Existing register](05-maintenance-and-reconciliation/2026-10-28--october-native-weekly-gap-recovery--register.md)
 - 文件存在、PR合并、工程检查、科研执行、独立验收分别判断；未识别不是未发生，后验恢复不是原次执行 / File presence, merge, engineering check, research execution and independent acceptance are separate; not identified does not imply absent, and later recovery is not original execution
+
+## 5. Historical collaboration and public product references / 历史协作与产品参考
+
+- **Google Labs (Google)**：5/19起检得带历史产品自动创建声明的 PR 共359条（5–10月）；5/20起 R1摄取与R2自检分开递交，6月周度双件，10/20最后识别的两份日度报告并非一次共同运行 / 359 PRs with the historical product's automatic-creation marker, May–October; paired R1 ingestion and R2 selfcheck since May 20, paired Weeklies from June, and two distinct October 20 report deliveries
+  - 项目群长期协作职责于2026-10-21退役，维护者确认2/12–10/21共252个日历日，非本仓运行天数；10/29官方公告11/11后只读、12/31关闭历史产品 / Portfolio role retired October 21 after a human-confirmed 252-day interval; the October 29 notice covers the historical product, not Google Labs as a whole · [历史产品入口 / Historical entry](https://jules.google.com/session/readonly) · [官方环境与案例 / Official examples](https://blog.google/innovation-and-ai/models-and-research/google-labs/jules/) · [退役公告 / Retirement notice](https://jules.google/docs/changelog/2026-10-29)
+- **ChatGPT (OpenAI)**：10/21接续双件原生记录，11月原始月结未观测，12/06人授权 Codex 回顾形成认知架构审查 / October 21 successor retained both native record types; the original November monthly run was not observed, and a human-authorized Codex review on December 6 supplied the retrospective architecture audit；本次导航由ChatGPT Dot在人授权下协作 / ChatGPT Dot (within ChatGPT) assists the present navigation under human authorization
+  - [ChatGPT](https://chatgpt.com/) · [科研案例 / Research examples](https://openai.com/academy/research/) · [Tasks](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt) · [Dot](https://openai.com/index/introducing-dots/) · [Dot交接案例 / Handoff example](https://developers.openai.com/training/walkthroughs/dots/work-and-codex)
+  - [Codex（独立产品 / separate product）](https://openai.com/codex/) · [云端环境 / Cloud environment](https://help.openai.com/en/articles/20001545-using-codex-cloud) · [实际使用案例 / Real-world cases](https://openai.com/business/learn/how-openai-uses-codex/)
+
+## 6. Execution environments and observed limitations / 执行环境与运行经验
+
+- 公开环境来源 / Public environments：Google Labs历史产品经授权仓库使用Google Cloud任务级虚拟机；ChatGPT Web/Tasks为OpenAI托管对话任务与授权连接；Codex Web为用户选择仓库与环境的OpenAI托管隔离工作区；ChatGPT Dot有云端计算机与授权连接 / Google Cloud task VM with an authorized repository; OpenAI-hosted conversation tasks and connections; OpenAI-hosted isolated Codex workspace; Dot cloud computer and connections, respectively
+- 实际经验 / Observed history：10/21首次 R1/R2 明确保留未执行，远端文档可读不能代替完整工作区；后续有限实验单独保留，完整测试和持久状态仍未验收，11/28保留同类缺口 / October 21 initial R1/R2 were not executed despite readable remote documents; later bounded experiments were retained separately, with full tests and persistent-state acceptance unestablished through the November 28 audit
+- 项目群实际协作中曾遇云端Web任务超时及GitHub连接不顺，是两类不同运行环境经验 / Cloud Web-task timeouts and constrained GitHub connectivity occurred as separate portfolio collaboration experiences
