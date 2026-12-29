@@ -258,9 +258,3 @@ The database schema stores an edge's `source_id`, `target_id`, `relationship` an
 Any missing store or run identity remains `NOT_ESTABLISHED`. If the database was not opened and a comparison command did not run, report `NOT_COMPUTED` or `NOT_EXECUTED` rather than `STABLE`. Historical failed selfchecks, empty-store results and earlier provisional statements remain unchanged.
 
 This source-bound evidence clarification is consolidated with the same PR's ADR/METH and specification corrections. It does not change `CODE/**`, graph fixtures or historical audits.
-
-## Forward calibration: retrieval context and selfcheck scope (2026-12-30)
-
-This entry does not change the August cutoff or retained earlier observations. Revision `781a0470df086508e98b8fde212d04598380c165` was checked using fixed in-memory synthetic fixtures with CPython 3.12.16 and SQLite 3.55.0. See [ADR-003](ADR/ADR-003.md) for the cross-version BM25 order reversal with unchanged selected digests and [ADR-008](ADR/ADR-008.md) for the FTS count/MATCH disagreement after deliberate removal of postings. Treat selected-version identity, shared indexed corpus, query results and named health checks as separate evidence units. The experiments are local controls, not replay of a historical operational state or proof of a corrupted real index.
-
-本次补充是当前源代码的有界复验，不改八月历史基线或旧运行记录；检索证据须明确被比较版本及共享索引范围，具名检查与查询结果分开保留，不能用一个布尔值认定所有版本的检索稳定

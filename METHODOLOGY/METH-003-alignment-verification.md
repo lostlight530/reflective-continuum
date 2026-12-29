@@ -92,10 +92,5 @@ A returned `ProcessResult(accepted=True)` is evidence only that node/content val
 
 A `compute_semantic_delta(...)=False` result can arise when **both FTS5 searches return no top match**. It therefore does not support a statement of semantic stability, even if both graph versions are otherwise non-identical. Likewise `compute_structural_delta` does not inspect edge-only changes. When evaluating an "alignment" claim, name the proposition and source-support surface independently of these two local signals; retain a `SOURCE_CLAIM_MISMATCH` or `UNRESOLVED` disposition where appropriate.
 
-## Isolate retrieval-corpus effects before attributing drift / 检索语料控制
-
-A paired comparison should keep the selected node and edge rows fixed, record the whole index's row/version population, and compare each version's ordered MATCH results for the identical quoted query. Vary only nonselected-version documents as a negative control for content modification; if the chosen result changes while selected-version digests remain equal, the observation supports corpus-dependent ranking rather than an attributed change in the selected graph. Next, hold the index corpus fixed and change one target's content to separate the content intervention from retrieval context. A no-hit/no-hit result and a one-hit/one-hit identical ID are different retrieval conditions despite their equal boolean comparison.
-
-See [ADR-003](../ADR/ADR-003.md) for the revision-bound corpus counterexample and [ADR-008](../ADR/ADR-008.md) for the separately observed selfcheck blind spot. The latter uses a deliberately broken synthetic index and is not a claim of a real historical indexing failure.
-
-以版本内内容和全索引语料作为两个控制变量，而非把版本摘要视作检索语料冻结；先保持被比较版本不变，仅改变其他版本文档，记录摘要与排序，再单独改变目标内容并重复同一查询；检索观测不能取代独立来源对命题的支持，具名自检也不能取代真实 MATCH 结果核验
+The [existing analysis test](../tests/test_analysis.py) checks version-scoped structural and top-result deltas; [database tests](../tests/test_database.py) separately check FTS upsert synchronization. The actual MATCH query joins the shared index with selected-version rows; the selected version is not a distinct index corpus.
+当前版本选择与全索引语料范围分别记录，既有检索测试不等于任意语料下排序不变
