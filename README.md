@@ -32,10 +32,10 @@ Search is quoted lexical phrase matching, optionally scoped to a version, limite
 The bounded comparison APIs are:
 
 - Structural delta: sorted added, removed, and content-modified **node** identifiers between versions; the current `compute_structural_delta` does **not** compare edge rows, so an edge-only graph change can be invisible.
-- Search-result delta: whether the top lexical result changes for the same caller-declared query.
+- Search-result delta: whether the top lexical result changes for the same caller-declared query. Version filtering restricts candidate rows, not the shared FTS index's BM25 corpus statistics.
 - Rank delta: nodes whose absolute PageRank score shift exceeds a caller-declared non-negative threshold.
 
-有界比较 API 包括：结构差异返回版本间新增、删除和内容修改的节点；搜索结果差异报告同一指定查询的首个词法结果是否变化；排名差异返回 PageRank 分数绝对变化超过调用者所设非负阈值的节点；
+有界比较 API 包括：结构差异返回版本间新增、删除和内容修改的节点；搜索结果差异报告同一指定查询的首个词法结果是否变化，版本筛选只限制候选行而不隔离共享 FTS 索引的 BM25 语料统计；排名差异返回 PageRank 分数绝对变化超过调用者所设非负阈值的节点；
 
 PageRank validates nodes, edges, and configuration, collapses duplicate source-target pairs (relationship labels have already been omitted by `get_all_edges`), and normalizes output. This rank is not a multigraph/relationship-aware measure. Shannon entropy is computed from normalized finite non-negative PageRank scores and reported in nats. Empty score mass and a singleton normalized distribution can both yield zero entropy; neither scalar nor a threshold result establishes graph identity, intelligence, instability, truth, or safety.
 
@@ -76,9 +76,9 @@ Databases created with the earlier edge schema require an explicit migration bef
 
 ## Verification | 验证
 
-Selfcheck separates `checks_passed` (named database/rule checks) from `state_status` and the compatibility `healthy` flag. Empty stores return `INDETERMINATE_EMPTY_STATE` with `healthy=false`, even when checks pass. Nonempty stores with passing checks return `OBSERVED_NONEMPTY_STATE`; this is not a semantic, source-truth or continuity guarantee. CLI exit zero means checks passed, not that the store is populated. Failed opening/checks return `CHECK_FAILED` and nonzero exit.
+Selfcheck separates `checks_passed` (named database/rule checks) from `state_status` and the compatibility `healthy` flag. Empty stores return `INDETERMINATE_EMPTY_STATE` with `healthy=false`, even when checks pass. Nonempty stores with passing checks return `OBSERVED_NONEMPTY_STATE`; this is not a semantic, source-truth or continuity guarantee. CLI exit zero means checks passed, not that the store is populated. The named FTS5 check counts rows without MATCH and is not a posting-list integrity or known-token retrieval test. Failed opening/checks return `CHECK_FAILED` and nonzero exit.
 
-自检输出区分检查结果与被检查状态，空库不再以 `healthy=true` 表达；退出码零只代表具名检查通过，不证明已摄入、来源可信、共享持久化或系统整体健康
+自检输出区分检查结果与被检查状态，空库不再以 `healthy=true` 表达；退出码零只代表具名检查通过，不证明已摄入、来源可信、共享持久化或系统整体健康；FTS5 具名检查采用无 MATCH 的行计数，不验证倒排项完整性或指定词能否实际检索
 
 The commands below are local verification entry points and require SQLite with FTS5. The repository currently has no GitHub Actions workflow that runs Python tests; its workflow deploys the static Pages surface. A Pages deployment is not evidence for runtime behavior, research claims, or document semantics. From the repository root, run:
 
