@@ -51,5 +51,5 @@ The [2026-06-13 version](https://github.com/lostlight530/reflective-continuum/bl
 - [Schmidhuber, Goedel Machines, arXiv:cs/0309048v5](https://arxiv.org/abs/cs/0309048v5), last revised 2006-12-17: proof-conditioned self-rewriting of program code under a specified axiomatic utility model. The local observer changes stored graph content under rules; it neither searches for proofs of improved utility nor rewrites its source code
 - [OpenAI, Learning to reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/), 2024-09-12: author-reported gains from both training and test-time computation in specified reasoning evaluations. This supports a model-level reasoning comparison, not a general proof that every system must separate execution and reflection phases. Local [observer tests](https://github.com/lostlight530/reflective-continuum/blob/781a0470df086508e98b8fde212d04598380c165/tests/test_observer.py) test database/control-flow behavior, not o1's private reasoning or benchmark results
 
-**中文：** 哥德尔机的程序自修改与本仓 SQLite 图状态变更是两个对象；o1 的训练及推理算力实验与本仓有限深度事务验证也不可互换。六月文本没有指定形式化验证或抽象解释论文的标题及版本，不人为补配 SMT、TLA+ 等文献为原始采集记录。2026-12-30 的识别不能证明当时获取了哪一份论文
+**中文：** 哥德尔机的程序自修改与本仓 SQLite 图状态变更是两个对象；o1 的训练及推理算力实验与本仓有限深度事务验证也不可互换；六月文本没有指定形式化验证或抽象解释论文的标题及版本，不人为补配 SMT、TLA+ 等文献为原始采集记录；2026-12-30 的识别不能证明当时获取了哪一份论文
 
