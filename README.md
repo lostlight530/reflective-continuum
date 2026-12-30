@@ -11,9 +11,9 @@ Archived November checkpoint: [v2026.11-ten-day-evidence-checkpoint](https://git
 
 [Open Research / 开放科研](./OPEN_RESEARCH.md) · [Research Template / 科研模板](./RESEARCH_TEMPLATE.md)
 
-Reflective Continuum is a standard-library Python reference for versioned graph storage and bounded analysis. It provides SQLite graph storage (durable only when an explicit file-backed/shared store is retained; the default `:memory:` is connection-local), synchronized FTS5 lexical search, node-version deltas, PageRank-derived Shannon entropy, explicit validation, savepoint-scoped ingestion, and optional bounded reflection hooks.
+Reflective Continuum is a standard-library Python reference for versioned graph storage and bounded analysis. It provides SQLite graph storage (durability requires an identified persistent store and observed commit/readback; the default `:memory:` is connection-local and a named shared-memory URI remains lifetime-scoped), synchronized FTS5 lexical search, node-version deltas, PageRank-derived Shannon entropy, explicit validation, savepoint-scoped ingestion, and optional bounded reflection hooks.
 
-Reflective Continuum 是一个基于 Python 标准库的版本化图存储与有界分析参考实现；它提供 SQLite 图存储（只有明确保留文件或共享存储身份时才能讨论跨运行持久性，默认 `:memory:` 仅属于当前连接）、同步的 FTS5 词法搜索、节点版本差异、由 PageRank 派生的 Shannon 熵、显式校验、保存点作用域内的写入，以及可选的有界反射钩子；
+Reflective Continuum 是一个基于 Python 标准库的版本化图存储与有界分析参考实现；它提供 SQLite 图存储（持久化要求已识别的持久库及实际提交/readback，默认 `:memory:` 仅属于当前连接，而命名共享内存 URI 受连接生命周期限制）、同步的 FTS5 词法搜索、节点版本差异、由 PageRank 派生的 Shannon 熵、显式校验、保存点作用域内的写入，以及可选的有界反射钩子；
 
 ## Executable contracts | 可执行合同
 
