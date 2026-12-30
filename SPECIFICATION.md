@@ -91,6 +91,21 @@ Current bounded wrappers include:
 
 A task result is evidence about its declared inputs/store and checked properties only.
 
+## Task input, output and termination contract
+
+The wrappers' CLI dispositions differ; a normal JSON return and exit zero are not interchangeable across tasks.
+
+| Task | Input and store | Normal return and CLI exit predicate |
+|---|---|---|
+| `insight_morpher` | Nonempty JSON list; each signal has `id`, `content`, optional `edges` and `version`; the CLI creates its default in-memory store | `total`, `accepted`, per-signal IDs and rejection reasons; exit zero iff all counted signals are accepted; malformed input or an unexpected exception can prevent the report |
+| `semantic_drift_audit` | Database path, one or more nonblank queries and integer from/to version flags | Structural node delta and per-query top-result change; exit one iff any lexical top result changed, not merely when structural differences exist |
+| `cortex_selfcheck` | Optional database path, default in-memory | Exit zero iff named checks pass; a passing empty store still has `healthy=false` |
+| `convergence_drill` | Integer iteration count 1..1000; fresh local store per iteration | `iterations`, `distinct_snapshots`, `repeatable` and scope; exit zero iff fixed-fixture digests match |
+
+`GraphDB.__init__` opens the database, executes schema initialization and commits. The audit and selfcheck `--output` flags control report-file emission, not SQLite open mode; the absence of an output flag does not guarantee that a named database is unchanged. The existing test `tests/test_tasks.py::TaskTests.test_audit_does_not_write_implicitly` checks the working-directory entries for its shared-memory fixture, not byte equality of a file-backed store or CLI exit behavior. Its other cases check repeatability scope, empty-state observation, reopening a named store, and failed opening. These tests are narrower than the full CLI contract described above.
+
+四个任务的退出判据不同：摄入要求正常返回的全部信号被接受，漂移审计按词法首项是否变化确定退出码，自检按具名检查结果确定退出码，重复性演练按固定夹具摘要是否一致确定退出码；没有报告文件不代表数据库只读，现有测试也未验证所有 CLI 路径或文件库字节不变
+
 ## Runtime and persistence contract
 
 Runtime code uses the Python standard library. SQLite must provide FTS5.
