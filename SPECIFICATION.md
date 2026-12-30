@@ -68,7 +68,7 @@ The lexical result is not an embedding/general semantic-equivalence measure.
 
 ### `CODE/reflective_validator.py`
 
-`RuleConfig` and `RuleEngine` define executable local validation policy. ADR prose does not become runtime configuration.
+`RuleConfig` and `RuleEngine` define executable local validation policy. ADR prose does not become runtime configuration. The entropy threshold has explicit finite/nonnegative validation; the separate depth/count range predicates are not comprehensive strict integer schema checks. Observer construction applies its own depth type check (see [ADR-007](ADR/ADR-007.md)).
 
 The standard-library import-root check is not a sandbox or behavioral proof.
 

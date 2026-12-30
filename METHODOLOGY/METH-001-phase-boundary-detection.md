@@ -57,6 +57,7 @@ Evaluate the repository's configured graph-entropy boundary for one declared gra
 5. Compute Shannon entropy in nats over the normalized rank values.
 6. Compare the entropy with the declared threshold through `check_phase_boundary()`.
 7. Record the graph/version identity, rank distribution or reproducible snapshot identity, entropy value, threshold, and boolean boundary result.
+8. Retain the declared damping, iteration bound and tolerance; the public function returns normalized scores but no convergence status. The [existing analysis test](../tests/test_analysis.py) verifies normalization and rejection of unknown endpoints, not a convergence certificate.
 
 ## Outputs
 
