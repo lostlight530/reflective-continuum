@@ -15,7 +15,7 @@ INGESTION_ACCEPTED != SOURCE_TRUE
 SAME_DATE != SAME_STORE
 ```
 
-`Nodes=0 / Edges=0` is `INDETERMINATE_EMPTY_STATE`. Possible explanations remain concurrent: no valid ingestion, a new database, a wrong persistence path, a failed write, an unexpected database path/connection, or separate temporary stores for R1 and R2. A 26/27 result is retained as `26 passed / 1 failed` (or error), never summarized as healthy/all green. If the failing test identity was not retained, use `FAILURE_IDENTITY_NOT_RETAINED`.
+Passing named checks with `Nodes=0 / Edges=0` yield `INDETERMINATE_EMPTY_STATE`; failed checks yield `CHECK_FAILED`. A failed or unavailable measurement does not itself establish an observed empty store. Possible explanations remain concurrent: no valid ingestion, a new database, a wrong persistence path, a failed write, an unexpected database path/connection, or separate temporary stores for R1 and R2. A 26/27 result is retained as `26 passed / 1 failed` (or error), never summarized as healthy/all green. If the failing test identity was not retained, use `FAILURE_IDENTITY_NOT_RETAINED`.
 
 `ACCEPTED` describes local control flow; `REJECTED_FROM_INGESTION` describes policy/transaction outcome. Neither establishes external truth. Same date or digest does not prove shared persistence; retain path/URI/connection/store identity.
 
