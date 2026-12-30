@@ -13,7 +13,7 @@
 
 ## Selfcheck output contract
 
-`selfcheck(database)` exposes independent `checks_passed`, `state_status`, row `counts`, and the compatibility `healthy` boolean. The FTS5 named check uses `SELECT count(*) FROM semantic_idx`, without MATCH or a posting-list consistency test; it establishes table accessibility, not retrieval integrity (see [ADR-008](ADR/ADR-008.md)). A passing empty database has `state_status=INDETERMINATE_EMPTY_STATE` and `healthy=false`; passing checks on a populated store produce `OBSERVED_NONEMPTY_STATE`. Failed opening/checks produce `CHECK_FAILED` and an error type. `healthy=true` is limited to passing named checks on nonempty local state, not source truth, semantic validity or cross-task persistence. CLI exit status is based on `checks_passed`, preserving successful checker execution as distinct from the observed data state.
+`selfcheck(database)` exposes independent `checks_passed`, `state_status`, row `counts`, and the compatibility `healthy` boolean. The FTS5 named check uses `SELECT count(*) FROM semantic_idx`, without MATCH or a posting-list consistency test; it establishes table accessibility, not retrieval integrity (see [ADR-008](ADR/ADR-008.md)). A passing empty database has `state_status=INDETERMINATE_EMPTY_STATE` and `healthy=false`; passing checks on a populated store produce `OBSERVED_NONEMPTY_STATE`. Failed opening/checks produce `CHECK_FAILED`. `error_type` names an exception only when one is caught; a completed check returning false can produce `CHECK_FAILED` with `error_type=null`. `healthy=true` is limited to passing named checks on nonempty local state, not source truth, semantic validity or cross-task persistence. CLI exit status is based on `checks_passed`, preserving successful checker execution as distinct from the observed data state.
 
 自检将检查是否通过与被检查数据状态分开，空库保持不确定，非空不自动证明来源可信、跨任务共享或系统整体健康
 
@@ -262,7 +262,7 @@ Preserve at minimum:
 
 Later successful tasks or complete path inventory do not erase these records.
 
-Current stage authority: `RESEARCH/monthly/2026-08-through-27-stage-audit.md`.
+Dated stage authority: [2026-08-27 August-through-27 stage audit](historical-audits/03-stage-and-period-audits/2026-08-27--august-through-27--stage-audit.md). The former `RESEARCH/monthly/2026-08-through-27-stage-audit.md` path was archived on 2026-09-15 (same blob `81e02ef9ffa9a1c14a3ab16eed7d914ecb452460`); the baseline's former path remains its historical citation. The 2026-12-30 [recovered original R2 report](METHODOLOGY/METH-005-evidence-continuity-reconciliation.md#2026-08-06-r2) adds report-body custody, not raw runtime verification.
 
 ## Security and ownership
 
