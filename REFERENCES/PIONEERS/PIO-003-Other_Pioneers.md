@@ -43,3 +43,12 @@ PageRank provides a graph-ranking mechanism based on link structure and damping.
 SQLite supplies transactional storage; FTS5 supplies lexical full-text indexing and BM25 ranking. Applications must enable foreign keys and synchronize external-content indexes. Sources: [SQLite foreign keys](https://www.sqlite.org/foreignkeys.html) and [FTS5 external-content tables](https://www.sqlite.org/fts5.html#external_content_tables).
 
 These mechanisms are composable engineering tools. Combining them does not create an independent cognitive architecture. Their failure modes—schema mismatch, disabled constraints, malformed queries, stale indexes, threshold misuse—remain explicit test targets.
+
+## 2026-12-30 historical reference recovery / 历史先驱引文复核
+
+The original [2026-05-19 Other_Pioneers.md](https://github.com/lostlight530/reflective-continuum/blob/5a6f3292b63c79236733aebf08ca11f0d7ffd5a6/REFERENCES/PIONEERS/Other_Pioneers.md) (blob `4cb9773efab36ad0b9a350d5f598f12505ef773c`) already named the Gödel Machine, OpenAI o1 and formal methods without stable references. The [2026-06-13 numbered successor](https://github.com/lostlight530/reflective-continuum/blob/8e906c58032003bbb9cdd8cb47015c8d22bb1370/REFERENCES/PIONEERS/PIO-003-Other_Pioneers.md) (blob `6370b038848e8582c966f77e193ca806f4b4b2a9`) preserves and expands those names. Matching these historical names now recovers two precise sources, not new topics or retrieval claims:
+
+- [Schmidhuber, Goedel Machines, arXiv:cs/0309048v5](https://arxiv.org/abs/cs/0309048v5), last revised 2006-12-17: proof-conditioned self-rewriting of program code under a specified axiomatic utility model. The local observer changes stored graph content under rules; it neither searches for proofs of improved utility nor rewrites its source code
+- [OpenAI, Learning to reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/), 2024-09-12: author-reported gains from both training and test-time computation in specified reasoning evaluations. This supports a model-level reasoning comparison, not a general proof that every system must separate execution and reflection phases. Local [observer tests](https://github.com/lostlight530/reflective-continuum/blob/781a0470df086508e98b8fde212d04598380c165/tests/test_observer.py) test database/control-flow behavior, not o1's private reasoning or benchmark results
+
+**中文：** 哥德尔机的程序自修改与本仓 SQLite 图状态变更是两个对象；o1 的训练及推理算力实验与本仓有限深度事务验证也不可互换；原始文本没有指定形式化验证或抽象解释论文的标题及版本，不人为补配 SMT、TLA+ 等文献为原始采集记录；2026-12-30 的识别不能证明当时获取了哪一份论文
