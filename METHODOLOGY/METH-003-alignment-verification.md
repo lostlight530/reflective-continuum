@@ -77,6 +77,8 @@ The procedure fails closed when the compared versions, query, PageRank configura
 - `REJECTED_FROM_INGESTION` != source falsification
 - selfcheck pass != historical health
 - lexical top-result stability != semantic equivalence
+- selected-version content equality != equality of the full FTS ranking corpus
+- FTS table accessibility != posting-list integrity
 - repeated snapshot digest != durable memory
 - source reachability != proposition support
 
@@ -89,3 +91,6 @@ This method bounds evidence strength. It does not make the repository an alignme
 A returned `ProcessResult(accepted=True)` is evidence only that node/content validation and local transaction flow accepted the signal. It is **not** evidence that the proposition described in `content` is supported by a source.
 
 A `compute_semantic_delta(...)=False` result can arise when **both FTS5 searches return no top match**. It therefore does not support a statement of semantic stability, even if both graph versions are otherwise non-identical. Likewise `compute_structural_delta` does not inspect edge-only changes. When evaluating an "alignment" claim, name the proposition and source-support surface independently of these two local signals; retain a `SOURCE_CLAIM_MISMATCH` or `UNRESOLVED` disposition where appropriate.
+
+The [existing analysis test](../tests/test_analysis.py) checks version-scoped structural and top-result deltas; [database tests](../tests/test_database.py) separately check FTS upsert synchronization. The actual MATCH query joins the shared index with selected-version rows; the selected version is not a distinct index corpus.
+当前版本选择与全索引语料范围分别记录，既有检索测试不等于任意语料下排序不变

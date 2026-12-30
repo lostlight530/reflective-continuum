@@ -13,7 +13,7 @@
 
 ## Selfcheck output contract
 
-`selfcheck(database)` exposes independent `checks_passed`, `state_status`, row `counts`, and the compatibility `healthy` boolean. A passing empty database has `state_status=INDETERMINATE_EMPTY_STATE` and `healthy=false`; passing checks on a populated store produce `OBSERVED_NONEMPTY_STATE`. Failed opening/checks produce `CHECK_FAILED` and an error type. `healthy=true` is limited to passing named checks on nonempty local state, not source truth, semantic validity or cross-task persistence. CLI exit status is based on `checks_passed`, preserving successful checker execution as distinct from the observed data state.
+`selfcheck(database)` exposes independent `checks_passed`, `state_status`, row `counts`, and the compatibility `healthy` boolean. The FTS5 named check uses `SELECT count(*) FROM semantic_idx`, without MATCH or a posting-list consistency test; it establishes table accessibility, not retrieval integrity (see [ADR-008](ADR/ADR-008.md)). A passing empty database has `state_status=INDETERMINATE_EMPTY_STATE` and `healthy=false`; passing checks on a populated store produce `OBSERVED_NONEMPTY_STATE`. Failed opening/checks produce `CHECK_FAILED` and an error type. `healthy=true` is limited to passing named checks on nonempty local state, not source truth, semantic validity or cross-task persistence. CLI exit status is based on `checks_passed`, preserving successful checker execution as distinct from the observed data state.
 
 自检将检查是否通过与被检查数据状态分开，空库保持不确定，非空不自动证明来源可信、跨任务共享或系统整体健康
 
@@ -115,7 +115,7 @@ Unexpected database/programming failures propagate rather than becoming successf
 
 ## Search and delta contracts
 
-FTS5 search is lexical and caller-query scoped.
+FTS5 search is lexical and caller-query scoped. The external-content `semantic_idx` index covers the shared nodes table; `version` limits matching candidate rows but does not partition BM25 corpus statistics. Thus rank order for selected versions can change when other versions enter the corpus, even with unchanged selected-version digests. Preserve the indexed corpus identity/population as part of a rank-sensitive retrieval comparison (see [ADR-003](ADR/ADR-003.md)).
 
 - structural delta → added/removed/content-modified **node** IDs only; edge-only changes are not measured by `compute_structural_delta`
 - lexical top-result delta → whether top FTS5 result identity changes
