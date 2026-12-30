@@ -53,9 +53,9 @@ PageRank 校验节点、边和配置，并对来源/目标相同的边对去重�
 
 ## Task entrypoints | 任务入口
 
-Tasks are importable libraries with bounded CLIs. Default output is structured JSON on stdout. `semantic_drift_audit` and `cortex_selfcheck` write only when an explicit `--output` path is supplied.
+Tasks are importable libraries with bounded CLIs. Default report output is structured JSON on stdout. `semantic_drift_audit` and `cortex_selfcheck` write a report file only when an explicit `--output` path is supplied. Opening a database still initializes the `GraphDB` schema and commits; it is not a read-only database inspection. Use an isolated copy when examining a retained database.
 
-任务既可作为库导入，也提供有界 CLI；默认在标准输出打印结构化 JSON；`semantic_drift_audit` 与 `cortex_selfcheck` 仅在显式提供 `--output` 路径时写文件；
+任务既可作为库导入，也提供有界 CLI；默认在标准输出打印结构化 JSON；`semantic_drift_audit` 与 `cortex_selfcheck` 仅在显式提供 `--output` 路径时写报告文件；打开数据库仍会初始化 `GraphDB` 结构并提交，因此不是只读数据库检查；核查留存库时使用隔离副本；
 
 ```text
 python -m CODE.tasks.insight_morpher signals.json
