@@ -43,5 +43,5 @@ Review trigger: update when an official source changes the stated boundary or wh
 
 The red-teaming paper concerns author-run tests for undesirable language-model outputs, not verification of Reflective Continuum's graph admission or rollback. The report records signal `signal_82bc81a4` as `REJECTED_FROM_INGESTION` with `reflection_depth_exhausted` and `Graph Write Status: False`. This recorded outcome does not resolve the mismatched citation. The actual implementation in [InsightMorpher](https://github.com/lostlight530/reflective-continuum/blob/781a0470df086508e98b8fde212d04598380c165/CODE/tasks/insight_morpher.py) treats caller source descriptions as inputs; it does not retrieve the article or compare its bibliographic metadata. [ADR-006](../../ADR/ADR-006.md) and [METH-003](../../METHODOLOGY/METH-003-alignment-verification.md) govern that distinction.
 
-**中文：** 2026-12-30 复查确认八月二十三日 R1 第三条记录的标题与 arXiv ID 不是同一论文，应保留 `SOURCE_CLAIM_MISMATCH` 的证据判断。正确的外部引文不补写为当时实际取得的材料，原始报告明确登记 `REJECTED_FROM_INGESTION`、`reflection_depth_exhausted` 与未写入 Graph；此状态和历史执行均不改动，也不把当前文献复查写作历史独立验收
+**中文：** 2026-12-30 复查确认八月二十三日 R1 第三条记录的标题与 arXiv ID 不是同一论文，应保留 `SOURCE_CLAIM_MISMATCH` 的证据判断；正确的外部引文不补写为当时实际取得的材料，原始报告明确登记 `REJECTED_FROM_INGESTION`、`reflection_depth_exhausted` 与未写入 Graph；此状态和历史执行均不改动，也不把当前文献复查写作历史独立验收
 
