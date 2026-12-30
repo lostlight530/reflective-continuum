@@ -119,10 +119,14 @@ The cases below are historical examples at their own August 2026 dates. They do 
 
 ### 2026-08-06 R2
 
-- current path: `PRESENT`
-- original R2 artifact: `NOT_RETAINED`
-- original runtime result: `HISTORICAL_RUNTIME_UNKNOWN`
-- reconstructed original metrics: not supported
+- current path: `PRESENT` (later reconciliation)
+- at the original audit cutoff, original R2 artifact: `NOT_RETAINED`
+- original runtime result independently verified: `HISTORICAL_RUNTIME_UNKNOWN`
+- reconstructed original metrics were not supported by the then-available evidence
+
+**2026-12-30 recovery:** The 2026-12-30 review recovered the original [PR #199 head report](https://github.com/lostlight530/reflective-continuum/blob/4da1ac6aa3224f8e0e22e1fc47e1daeb9f3c48e4/RESEARCH/daily/2026-08-06-cortex-selfcheck.md) (blob `bb28cde4cc766086e2311f18844cb60010483ef4`; [PR #199](https://github.com/lostlight530/reflective-continuum/pull/199), recorded merged 2026-08-06T10:25:32Z). This is the original report body, not a raw execution receipt or independently reproduced runtime result. It reports observation 2026-08-06T10:18:08.076327Z, database savepoint failure, missing observer constructor arguments, zero-node/zero-edge indeterminate state, drift `NOT_COMPUTED`, and 27 tests (26 passed, 1 failed, 0 errors). The report at the current main path is the later reconciliation body (blob `2ebdf383fd3c91749a2cbf14feda3e6abb5a8c3b`). Keep the historical evidence cutoff and current recovery distinct; the actual execution still lacks an independently verified raw receipt (`HISTORICAL_RUNTIME_UNKNOWN`).
+
+The original report's metric values are documentary observations. They may be cited with the recovered PR head identity but are not an execution replay, a historical storage link, or evidence that the later reconciliation was the original artifact.
 
 ### R1 ↔ R2 storage identity
 
