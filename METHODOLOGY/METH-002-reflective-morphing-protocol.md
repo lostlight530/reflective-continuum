@@ -60,7 +60,8 @@ Observe how one caller-provided graph update is validated, tentatively written, 
 8. Otherwise invoke the optional reflector at each bounded depth.
 9. Revalidate and recompute after every reflector call.
 10. If the boundary clears, accept; if validation fails or maximum depth is exhausted, reject and roll back.
-11. Preserve unexpected database/programming exceptions as exceptions after rollback.
+11. Preserve unexpected database/programming exceptions, including rollback failure if the active savepoint was invalidated.
+12. If the observer was called within an existing transaction, distinguish its inner release from the caller's eventual outer commit/rollback; a successful result alone is not durable acceptance.
 
 ## Outputs
 
@@ -86,4 +87,4 @@ This method measures one local transaction/observer path. It does not establish 
 
 `CortexObserver.process_input` places node/edge writes inside `GraphDB.savepoint`. On expected `_RejectedInput`, it resets `phase` and `current_depth` and returns a rejected `ProcessResult`. On a different exception (for example from a caller-supplied `reflector`), the savepoint context rolls back database changes, but the outer function **only catches `_RejectedInput`**, so the in-memory observer fields are not necessarily reset.
 
-Thus test two independent postconditions: (1) database rows match the pre-savepoint snapshot, and (2) observer fields match the pre-attempt values. Only the first follows automatically from the savepoint implementation. A third postcondition, compensating effects executed by a reflector, is not implemented at all. Do not convert local transaction rollback into an atomic cognitive-state transition or external-effect guarantee.
+Thus test two independent postconditions: (1) database rows match the pre-savepoint snapshot, and (2) observer fields match the pre-attempt values. Only the first follows when the savepoint remains active and its rollback succeeds; a callback that commits the connection can invalidate that premise. A third postcondition, compensating effects executed by a reflector, is not implemented at all. Do not convert local transaction rollback into an atomic cognitive-state transition or external-effect guarantee.

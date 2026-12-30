@@ -89,7 +89,7 @@ Current bounded wrappers include:
 - `convergence_drill.py`
 - `insight_morpher.py`
 
-A task result is evidence about its declared inputs/store and checked properties only.
+A task result is evidence about its declared inputs/store and checked properties only. `InsightMorpher.morph_signals` submits a batch sequentially, with no enclosing batch-wide savepoint; an unexpected exception can leave earlier accepted signals in the selected store and prevent creation of its ordinary aggregate result (see [ADR-006](ADR/ADR-006.md)).
 
 ## Runtime and persistence contract
 
@@ -107,11 +107,11 @@ A repeated digest without shared durable-store identity demonstrates represented
 
 ## Transaction contract
 
-Savepoints are local SQLite transaction boundaries. Rejection/rollback applies to tentative graph changes inside that savepoint. The observer explicitly resets its `phase/current_depth` fields when handling internal `_RejectedInput`, but **does not reset them in the unexpected-exception branch**. Therefore a rolled-back SQLite graph and an in-memory observer still labelled `GASEOUS` may coexist after a failed caller reflector.
+Savepoints are local SQLite transaction boundaries. Rejection/rollback applies to tentative graph changes inside an active savepoint when the rollback operation succeeds. The observer supplies the actual GraphDB to the reflector; callbacks must preserve that savepoint, including using `commit=False` for tentative mutations and not committing/rolling back the enclosing connection. The API does not constrain arbitrary hook behavior. An inner release within a caller-owned outer transaction is not an outer commit (see [ADR-002](ADR/ADR-002.md) and [ADR-004](ADR/ADR-004.md)). The observer explicitly resets its `phase/current_depth` fields when handling internal `_RejectedInput`, but **does not reset them in the unexpected-exception branch**. Therefore a rolled-back SQLite graph and an in-memory observer still labelled `GASEOUS` may coexist after a failed caller reflector.
 
 It does not establish atomic rollback of observer-object fields, caller hook state, external services, messages, files, or world-state side effects.
 
-Unexpected database/programming failures propagate rather than becoming successful `ProcessResult` states.
+Unexpected database/programming failures propagate rather than becoming successful `ProcessResult` states; rollback failure may itself raise an error, and database readback then determines what actually survived.
 
 ## Search and delta contracts
 
@@ -270,5 +270,7 @@ The statements below follow the source path at `0abc7321f17853fcd6874ad81ee98f6f
 **Snapshot identity:** `GraphDB.snapshot_digest(version)` hashes sorted node and edge tuples selected *by* version, but the version number is not included inside the serialized payload. If two versions have identical selected content, they can have identical digests; a digest alone cannot identify which version or persisted database supplied it.
 
 **Rollback scope:** `GraphDB.savepoint` rolls back SQLite changes on any propagated `BaseException`, but it cannot automatically roll back `CortexObserver.phase`, `current_depth`, external actions performed by a supplied `reflector`, or a caller's state. `CortexObserver` explicitly resets phase/depth when catching its internal `_RejectedInput`; unexpected exceptions propagate and do not pass through that reset branch. Consequently a failed reflector can leave observer object fields reflecting a pre-failure phase despite database rollback. Never interpret SQLite rollback as an atomic state transition across object + database + external world.
+
+**Forward qualification (2026-12-30):** the earlier rollback statement assumes a live savepoint and successful rollback; the current callback interface allows connection-level commits to invalidate that savepoint. The current transaction contract above and ADR-002 specify the applicable boundary. This does not replace the November observation.
 
 **Falsification fixtures (not run here):** compare identical nodes with only an edge relation changed; compare two absent-result FTS5 searches; compare equal-content versions and their digests; inject an exception from a reflector after entering `GASEOUS`, then inspect database and object phase separately. Retain DB URI/path, version, fixture, source SHA, Python/SQLite/FTS5 environment, command and exact output before reporting observed results.
