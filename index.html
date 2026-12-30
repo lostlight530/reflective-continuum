@@ -692,8 +692,8 @@ body.show-zh .rc-nav [lang="zh"]{display:inline}
     <span lang="zh">别人做的是让 AI 更聪明，<br>我们做的是让确定性够用</span>
   </div>
   <div style="opacity: 0.8;">
-    <span lang="en"><code>reflective-continuum</code> is a standard-library Python reference for versioned graph storage and bounded analysis.<br>It provides SQLite persistence, synchronized FTS5 lexical search, version deltas, PageRank-derived Shannon entropy, explicit validation, transactional ingestion and optional bounded reflection hooks.</span>
-    <span lang="zh"><code>reflective-continuum</code> 是基于 Python 标准库的版本化图存储与有界分析参考实现<br>提供 SQLite 持久化 同步 FTS5 词法搜索 版本差异 PageRank 派生 Shannon 熵 显式校验 事务式写入与可选有界反射钩子</span>
+    <span lang="en"><code>reflective-continuum</code> is a standard-library Python reference for versioned graph storage and bounded analysis.<br>It provides versioned SQLite storage (the default :memory: belongs to one connection), synchronized FTS5 lexical search, node/lexical/rank deltas, PageRank-derived Shannon entropy, explicit validation, transactional ingestion and optional bounded reflection hooks.</span>
+    <span lang="zh"><code>reflective-continuum</code> 是基于 Python 标准库的版本化图存储与有界分析参考实现<br>提供版本化 SQLite 存储（默认 :memory: 仅属于当前连接）、同步 FTS5 词法搜索、节点／词法／排名差异、PageRank 派生 Shannon 熵、显式校验、事务式写入与可选有界反射钩子</span>
   </div>
 </div>
 
@@ -727,10 +727,10 @@ body.show-zh .rc-nav [lang="zh"]{display:inline}
   <article class="rc-dual-card" id="reflective-core">
     <div class="rc-dual-tag">REFLECTIVE CONTINUUM · GRAPH &amp; OBSERVATION</div>
     <h3><span lang="en">Store and observe versioned graph changes</span><span lang="zh">保存并观测版本化图谱变化</span></h3>
-    <p><span lang="en">A standard-library SQLite reference for graph persistence, lexical retrieval, delta reports, PageRank-derived entropy and bounded savepoint transactions—not an autonomous cross-repository memory runtime.</span><span lang="zh">基于 Python 标准库和 SQLite 的参考实现：图谱持久化、词法搜索、差异报告、PageRank 分布熵与有界事务；不是跨仓自治记忆 Runtime</span></p>
+    <p><span lang="en">A standard-library SQLite reference for versioned graph storage, lexical retrieval, delta reports, PageRank-derived entropy and bounded savepoint transactions. Persistent state requires an identified durable store and observed commit/readback, not just a named memory URI. This is not an autonomous cross-repository memory runtime.</span><span lang="zh">基于 Python 标准库和 SQLite 的参考实现：版本图存储、词法搜索、差异报告、PageRank 分布熵与有界事务；持久化需要已识别的持久库及实际提交和回读，命名内存 URI 本身不证明持久化；不是跨仓自治记忆 Runtime</span></p>
     <ol class="rc-dual-mechanics"><li><b>01</b><div><span lang="en">GraphDB: versioned nodes/edges, SQLite savepoints and per-version snapshot digests</span><span lang="zh">GraphDB：版本化节点与边、SQLite savepoint、指定版本的 Snapshot Digest</span></div></li>
-<li><b>02</b><div><span lang="en">FTS5: query-scoped lexical retrieval, not semantic embeddings</span><span lang="zh">FTS5：同一查询范围内的词法检索，不是语义 Embedding</span></div></li>
-<li><b>03</b><div><span lang="en">Deltas: structural changes, FTS5 top-result identity and PageRank-score shifts</span><span lang="zh">Drift：分开观察结构变化、FTS5 首项身份和 PageRank 分数变化</span></div></li>
+<li><b>02</b><div><span lang="en">FTS5: query-scoped lexical retrieval, not semantic embeddings; version filtering does not isolate shared BM25 statistics</span><span lang="zh">FTS5：查询范围内的词法检索，不是语义 Embedding；版本筛选不隔离共享索引的 BM25 统计</span></div></li>
+<li><b>03</b><div><span lang="en">Deltas: node-only structural changes, FTS5 top-result identity and PageRank-score shifts</span><span lang="zh">Drift：分开观察节点结构变化、FTS5 首项身份和 PageRank 分数变化</span></div></li>
 <li><b>04</b><div><span lang="en">Entropy / Observer: PageRank distribution entropy plus locally guarded commit/rollback</span><span lang="zh">Entropy / Observer：PageRank 分布熵，受规则约束的局部写入和回滚</span></div></li></ol>
     <div class="rc-dual-links">
       <a href="https://github.com/lostlight530/reflective-continuum/blob/main/CODE/continuum_db.py" target="_blank" rel="noopener noreferrer">continuum_db.py ↗</a>
@@ -769,10 +769,10 @@ body.show-zh .rc-nav [lang="zh"]{display:inline}
   <div class="arch-flow" style="display: inline-block; text-align: left; padding: 20px; border: 1px solid rgba(0, 255, 65, 0.28); background: rgba(0, 0, 0, 0.5); line-height: 1.9;">
     <div><strong>01</strong> · <span lang="en">Versioned SQLite graph store</span><span lang="zh">版本化 SQLite 图存储</span></div>
     <div><strong>02</strong> · <span lang="en">Synchronized external-content FTS5 lexical retrieval</span><span lang="zh">同步 external-content FTS5 词法检索</span></div>
-    <div><strong>03</strong> · <span lang="en">Structural delta + lexical-result identity delta + PageRank-score delta</span><span lang="zh">结构差异 + 词法结果身份差异 + PageRank 分数差异</span></div>
+    <div><strong>03</strong> · <span lang="en">Node structural delta + lexical-result identity delta + PageRank-score delta</span><span lang="zh">节点结构差异 + 词法结果身份差异 + PageRank 分数差异</span></div>
     <div><strong>04</strong> · <span lang="en">PageRank-derived Shannon entropy in nats under local policy</span><span lang="zh">局部策略下由 PageRank 派生的 Shannon 熵 单位 nats</span></div>
     <div><strong>05</strong> · <span lang="en">Savepoint-scoped transactional ingestion with explicit validation</span><span lang="zh">基于 savepoint 的事务式写入与显式校验</span></div>
-    <div><strong>06</strong> · <span lang="en">Optional bounded reflection hooks with local commit or rollback</span><span lang="zh">可选有界反射钩子与局部提交或回滚</span></div>
+    <div><strong>06</strong> · <span lang="en">Optional bounded reflection hooks with commit or rollback within a valid savepoint</span><span lang="zh">可选有界反射钩子与有效保存点内的提交或回滚</span></div>
   </div>
 </div>
 
@@ -914,8 +914,8 @@ body.show-zh .rc-nav [lang="zh"]{display:inline}
 <div class="entropy-monitor">
   <div class="entropy-formula">H(P) = - ∑ p_i · log(p_i)</div>
   <div style="text-align:center; font-size:0.85rem; margin:10px 0; opacity:0.6; line-height: 1.6;">
-    <span lang="en">H(P) is Shannon entropy in nats over a declared PageRank distribution; the configured threshold is a local policy comparison.<br>The phase labels below are an illustration, not live telemetry. Nodes=0 / Edges=0 means INDETERMINATE_EMPTY_STATE; a completed check is not system health, and 26 passed / 1 failed is not all green.</span>
-    <span lang="zh">H(P) 是明确 PageRank 分布上的 Shannon 熵，单位为 nats；配置阈值只是局部策略比较<br>下方相态标签是示意，不是实时遥测；Nodes=0 / Edges=0 应为 INDETERMINATE_EMPTY_STATE；检查完成不等于系统健康，26 passed / 1 failed 也不是全绿</span>
+    <span lang="en">H(P) is Shannon entropy in nats over a declared PageRank distribution; the configured threshold is a local policy comparison.<br>The phase labels below are an illustration, not live telemetry. Passing named checks with Nodes=0 / Edges=0 yield INDETERMINATE_EMPTY_STATE; failed checks yield CHECK_FAILED. A completed check does not establish system health, and 26 passed / 1 failed is not all green.</span>
+    <span lang="zh">H(P) 是明确 PageRank 分布上的 Shannon 熵，单位为 nats；配置阈值只是局部策略比较<br>下方相态标签是示意，不是实时遥测；具名检查通过且 Nodes=0 / Edges=0 时为 INDETERMINATE_EMPTY_STATE，检查失败则为 CHECK_FAILED；检查完成不等于系统健康，26 passed / 1 failed 也不是全绿</span>
   </div>
   <div class="entropy-state">
     <div class="entropy-state-item">

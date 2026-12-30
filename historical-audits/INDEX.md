@@ -8,7 +8,7 @@ Not archived here:
 - GAS R1-R5 Jules scheduled-task artifacts
 - active governance contracts, ADRs, Methodologies, indexes, schemas, checkers, or workflows
 - current external-maintenance procedure/templates
-- the current maintenance entry point `RESEARCH/monthly/2026-09-13-full-sop-reconciliation.md`
+- the current [public maintenance contract](../GOVERNANCE/MAINTENANCE.md)
 
 - [Research and Maintenance History Index / 科研与维护历史索引](RESEARCH_MAINTENANCE_HISTORY_INDEX.md) — February–November 2026 navigation / 2026年2月至11月导航
 
@@ -31,6 +31,7 @@ Not archived here:
 | August final natural-month reconciliation | `04-evidence-and-closure-ledgers/2026-08-31--august--closure-reconciliation.md` | `RESEARCH/monthly/2026-08-final-stage-audit.md` |
 | Cross-period Jules cadence reconciliation | `05-maintenance-and-reconciliation/2026-09-06--jules-cadence--reconciliation.md` | `RESEARCH/monthly/2026-09-06-jules-cadence-reconciliation.md` |
 | Jules content-contract reconciliation | `05-maintenance-and-reconciliation/2026-09-06--jules-content-contract--reconciliation.md` | `RESEARCH/monthly/2026-09-06-jules-content-contract-reconciliation.md` |
+| September 1–13 maintenance reconciliation | [Archived record](05-maintenance-and-reconciliation/2026-09-13--sep-01-13--maintenance-reconciliation.md) | `RESEARCH/monthly/2026-09-13-full-sop-reconciliation.md` |
 | September ten-day successor reconciliation | `05-maintenance-and-reconciliation/2026-09-10--sep-01-10--cadence-reconciliation.md` | `RESEARCH/monthly/2026-09-10-ten-day-cadence-reconciliation.md` |
 | October 27 A1/A2 coverage correction | `01-corrections-and-errata/2026-10-27--a1-a2-coverage--reconciliation.md` | `historical-audits/2026-10/2026-10-27-a1-a2-coverage-reconciliation.md` |
 | October 28 SOP minimal acceptance audit | `03-stage-and-period-audits/2026-10-28-sop-minimal-acceptance-audit.md` | `historical-audits/2026-10/2026-10-28-sop-minimal-acceptance-audit.md` |
