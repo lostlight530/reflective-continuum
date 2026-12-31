@@ -22,11 +22,11 @@ For current repository truth, follow the repository's native implementation, evi
 
 The repository has a public Zenodo software publication dated **2026-09-16**.
 
-- DOI: `10.5281/zenodo.22791141`
-- DOI resolver: `https://doi.org/10.5281/zenodo.22791141`
+- Software-family concept DOI: [10.5281/zenodo.22791141](https://doi.org/10.5281/zenodo.22791141)
+- Initial immutable version DOI: [10.5281/zenodo.22791142](https://doi.org/10.5281/zenodo.22791142)
 - Code repository: `https://github.com/lostlight530/reflective-continuum`
 
-This DOI is an archival publication identifier, not a moving identifier for every later `main` revision. Later repository changes must not be represented as part of the archived publication unless a new archival release explicitly includes them.
+The concept DOI identifies the publication family, not the exact contents of any later `main` revision; the version DOI identifies the initial archival publication. Later repository changes must not be represented as part of the archived publication unless a new archival release explicitly includes them.
 
 A future archived release should preserve this record as point-in-time publication history and use its own confirmed release metadata. DOI presence, citation metadata, or archival availability does not by itself establish runtime execution, scientific validity, or reproduction.
 
@@ -79,3 +79,17 @@ The November 10 archived repository snapshot is `v2026.11-ten-day-evidence-check
 - Software-family concept DOI: [10.5281/zenodo.22791141](https://doi.org/10.5281/zenodo.22791141)
 
 The Zenodo version record identifies the exact GitHub tag as its source reference. This is an immutable 2026-11-10 snapshot; subsequent changes on `main` are not part of this archive. The concept DOI remains the software-family identifier and is intentionally distinct from the version DOI.
+
+## Additional verified archived version lineage — public records read 2026-12-31 UTC
+
+These five version identifiers complete the ten specific versions linked by the [software-family DataCite record](https://api.datacite.org/dois/10.5281/zenodo.22791141) at this retrieval. They supplement, rather than replace, the dated sections above.
+
+| Exact GitHub tag | GitHub release `published_at` (UTC) | Tagged source commit | Immutable version DOI |
+| --- | --- | --- | --- |
+| `v2026.10-30-evidence-snapshot` | 2026-10-30T15:44:29Z | [`3bca52d196518bb66c7cafcabf212175ec160c2b`](https://github.com/lostlight530/reflective-continuum/commit/3bca52d196518bb66c7cafcabf212175ec160c2b) | [10.5281/zenodo.23811392](https://doi.org/10.5281/zenodo.23811392) |
+| `v2026.11-twenty-day-evidence-checkpoint` | 2026-11-20T04:55:36Z | [`ca9e75d4513a5ace98e3cb28bc575a3e0fc34df2`](https://github.com/lostlight530/reflective-continuum/commit/ca9e75d4513a5ace98e3cb28bc575a3e0fc34df2) | [10.5281/zenodo.24387214](https://doi.org/10.5281/zenodo.24387214) |
+| `v2026.11-30-evidence-checkpoint` | 2026-11-30T12:15:29Z | [`c142c282d251b76c602328f3328957a07cb1f2c1`](https://github.com/lostlight530/reflective-continuum/commit/c142c282d251b76c602328f3328957a07cb1f2c1) | [10.5281/zenodo.24683521](https://doi.org/10.5281/zenodo.24683521) |
+| `v2026.12-10-d10-as-of-evidence-checkpoint` | 2026-12-10T07:51:18Z | [`a93b3b119e54369eaa4d8f9be3baf75dd4e0a106`](https://github.com/lostlight530/reflective-continuum/commit/a93b3b119e54369eaa4d8f9be3baf75dd4e0a106) | [10.5281/zenodo.25039114](https://doi.org/10.5281/zenodo.25039114) |
+| `v2026.12-20-d20-as-of-evidence-checkpoint` | 2026-12-20T06:06:06Z | [`73fd67a2c4ea66e0e4b8e97ef5ce6bf34b1e2892`](https://github.com/lostlight530/reflective-continuum/commit/73fd67a2c4ea66e0e4b8e97ef5ce6bf34b1e2892) | [10.5281/zenodo.25440808](https://doi.org/10.5281/zenodo.25440808) |
+
+Each individual DataCite record returned the exact tag as `version`, the family DOI as `IsVersionOf`, and the exact GitHub tag URL as `IsSupplementTo`; the corresponding GitHub tag refs are direct commit objects. The `published_at` field above is GitHub release publication time, not an execution or science-acceptance time. The metadata relationships do not verify byte-for-byte archive payloads or claim coverage beyond each dated checkpoint. The December tags are as-of checkpoints, not month/year closure. No new DOI or release is created by this documentation update.
