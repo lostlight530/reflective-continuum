@@ -7,7 +7,7 @@
 - [CODE/continuum_db.py](https://github.com/lostlight530/reflective-continuum/blob/ae5223cd47f93b38f00b4406c9a81843df567bbd/CODE/continuum_db.py) — blob `d284ceba7313288c751762c74ce7f21bd407bcdd`
 - [CODE/cortex_observer.py](https://github.com/lostlight530/reflective-continuum/blob/ae5223cd47f93b38f00b4406c9a81843df567bbd/CODE/cortex_observer.py) — blob `7c637d60fac9538b28ee8e827f32b013503224de`
 - [CODE/entropy_analyzer.py](https://github.com/lostlight530/reflective-continuum/blob/ae5223cd47f93b38f00b4406c9a81843df567bbd/CODE/entropy_analyzer.py) — blob `16a22defc7d6c2ff85efbd1b7edeb880e0828632`
-- [CODE/reflective_validator.py](https://github.com/lostlight530/reflective-continuum/blob/ae5223cd47f93b38f00b4406c9a81843df567bbd/CODE/reflective_validator.py) — blob ``
+- [CODE/reflective_validator.py](https://github.com/lostlight530/reflective-continuum/blob/ae5223cd47f93b38f00b4406c9a81843df567bbd/CODE/reflective_validator.py) — blob `e3cf8e5cd53ee438f60056ed1af50955f9607a0d` (metadata completed by later pinned-source readback on 2027-01-01; no new execution or change to the original observations)
 - [CODE/tasks/convergence_drill.py](https://github.com/lostlight530/reflective-continuum/blob/ae5223cd47f93b38f00b4406c9a81843df567bbd/CODE/tasks/convergence_drill.py) — blob `af18b9f5b6c6e6e601632a8c952f1b19c1b93ea5`
 - [CODE/tasks/cortex_selfcheck.py](https://github.com/lostlight530/reflective-continuum/blob/ae5223cd47f93b38f00b4406c9a81843df567bbd/CODE/tasks/cortex_selfcheck.py) — blob `51b6322923cca67a782cb0ae0ac059a8f78d0dbb`
 

@@ -93,3 +93,13 @@ These five version identifiers complete the ten specific versions linked by the 
 | `v2026.12-20-d20-as-of-evidence-checkpoint` | 2026-12-20T06:06:06Z | [`73fd67a2c4ea66e0e4b8e97ef5ce6bf34b1e2892`](https://github.com/lostlight530/reflective-continuum/commit/73fd67a2c4ea66e0e4b8e97ef5ce6bf34b1e2892) | [10.5281/zenodo.25440808](https://doi.org/10.5281/zenodo.25440808) |
 
 Each individual DataCite record returned the exact tag as `version`, the family DOI as `IsVersionOf`, and the exact GitHub tag URL as `IsSupplementTo`; the corresponding GitHub tag refs are direct commit objects. The `published_at` field above is GitHub release publication time, not an execution or science-acceptance time. The metadata relationships do not verify byte-for-byte archive payloads or claim coverage beyond each dated checkpoint. The December tags are as-of checkpoints, not month/year closure. No new DOI or release is created by this documentation update.
+
+## Verified year-end release continuation — 2027-01-01
+
+The December 31 archival snapshot is separately identified by its published Git tag and version DOI. The earlier dated lineage above retains its original inspection cutoff; the existing software-family concept DOI and release tags are unchanged.
+
+| Version | GitHub publication (UTC) | Tagged commit | Version DOI |
+| --- | --- | --- | --- |
+| [`v2026.12-31-evidence-snapshot`](https://github.com/lostlight530/reflective-continuum/releases/tag/v2026.12-31-evidence-snapshot) | `2026-12-31T08:16:42Z` | [`e9259170795f9fbd6c95e59c179fda92c5c7d4c9`](https://github.com/lostlight530/reflective-continuum/commit/e9259170795f9fbd6c95e59c179fda92c5c7d4c9) | [10.5281/zenodo.25826964](https://doi.org/10.5281/zenodo.25826964) ([DataCite](https://api.datacite.org/dois/10.5281/zenodo.25826964)) |
+
+The DataCite record declares the exact version tag, the repository-tag URL as `IsSupplementTo`, and the existing concept DOI as `IsVersionOf`; the concept record independently lists this version in `HasVersion`. The snapshot does not establish a closed natural week or month, or a new research task.
