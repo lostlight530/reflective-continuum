@@ -225,7 +225,7 @@ The strongest repository-wide interpretation through 2026-08-27 is:
 - source mismatch history: preserved
 - formal August R5 closure: open
 
-Canonical current stage record: `RESEARCH/monthly/2026-08-through-27-stage-audit.md`.
+Canonical current stage record: [August through-27 archived stage audit](historical-audits/03-stage-and-period-audits/2026-08-27--august-through-27--stage-audit.md); the original `RESEARCH/monthly/2026-08-through-27-stage-audit.md` path is retained as historical identity, not a current navigation target.
 
 ## Forward source calibration — graph difference and retrieval scope (2026-11-15)
 

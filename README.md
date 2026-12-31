@@ -9,6 +9,8 @@
 
 Latest registered checkpoint identified on 2026-12-31 UTC: [v2026.12-20-d20-as-of-evidence-checkpoint](https://github.com/lostlight530/reflective-continuum/releases/tag/v2026.12-20-d20-as-of-evidence-checkpoint) · [Version DOI](https://doi.org/10.5281/zenodo.25440808). The DOI badge above identifies the software-family concept; see [Release and Archival Policy](RELEASE_POLICY.md) for the version lineage.
 
+Current archival continuation (verified 2027-01-01): [2026 year-end snapshot](https://github.com/lostlight530/reflective-continuum/releases/tag/v2026.12-31-evidence-snapshot) · [Version DOI](https://doi.org/10.5281/zenodo.25826964). The preceding December 20 pointer retains its dated observation scope.
+
 [Open Research / 开放科研](./OPEN_RESEARCH.md) · [Research Template / 科研模板](./RESEARCH_TEMPLATE.md)
 
 Reflective Continuum is a standard-library Python reference for versioned graph storage and bounded analysis. It provides SQLite graph storage (durability requires an identified persistent store and observed commit/readback; the default `:memory:` is connection-local and a named shared-memory URI remains lifetime-scoped), synchronized FTS5 lexical search, node-version deltas, PageRank-derived Shannon entropy, explicit validation, savepoint-scoped ingestion, and optional bounded reflection hooks.
@@ -27,7 +29,7 @@ Reflective Continuum 是一个基于 Python 标准库的版本化图存储与有
 - [Long-term maintenance contract](GOVERNANCE/MAINTENANCE.md) | 当前维护规则；不定义图运行时语义
 - [Daily](RESEARCH/daily/) · [Weekly](RESEARCH/weekly/) · [Monthly](RESEARCH/monthly/) | 原生记录（日度／周度／月度）
 - [Historical research and maintenance index](historical-audits/RESEARCH_MAINTENANCE_HISTORY_INDEX.md) | 历史阶段、周期与归属
-- [Historical audit and current retained-period index](historical-audits/INDEX.md) | 独立 A1/A2、D 系列、原目录迁移定位及十二月 AS_OF 记录
+- [Historical audit and current retained-period index](historical-audits/INDEX.md) | 独立 A1/A2、D 系列、原目录迁移定位及十二月 AS_OF 记录 · [January 2027 retained-record route / 一月记录导航](historical-audits/2027-01/README.md)
 
 The ADR and Methodology indexes are durable current navigation surfaces. Dated evidence/audit records remain point-in-time evidence for their own cutoffs and are not silently promoted into current runtime state.
 
