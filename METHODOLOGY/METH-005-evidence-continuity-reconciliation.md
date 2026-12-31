@@ -24,16 +24,16 @@
 | Objective | 目标 |
 | Inputs | 输入 |
 | Procedure | 方法步骤 |
-| Persistence states | 主题的具体条件与非声明 |
-| Transition states | 主题的具体条件与非声明 |
-| Artifact-history states | 主题的具体条件与非声明 |
-| Source-support states | 主题的具体条件与非声明 |
-| August reference cases | 主题的具体条件与非声明 |
+| Persistence states | 持久化状态 |
+| Transition states | 状态转换 |
+| Artifact-history states | 产物历史状态 |
+| Source-support states | 来源支持状态 |
+| August reference cases | 八月参考案例 |
 | Outputs | 输出 |
 | Failure conditions | 失败条件 |
 | Evidence boundary | 证据边界 |
-| 2026-10-04 reference case — branch snapshot versus eventual main | 主题的具体条件与非声明 |
-| Snapshot-digest version ambiguity | 主题的具体条件与非声明 |
+| 2026-10-04 reference case — branch snapshot versus eventual main | 2026-10-04 参考案例：分支快照与后续主干的区别 |
+| Snapshot-digest version ambiguity | 快照摘要的版本歧义 |
 
 **审查规则 / Review:** 本节提供中文阅读而不新增方法运行、Graph 测试或跨存储持久化证据 / This bilingual layer adds no method execution, graph test or cross-store continuity proof
 

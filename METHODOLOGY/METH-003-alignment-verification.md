@@ -26,9 +26,9 @@
 | Procedure | 方法步骤 |
 | Outputs | 输出 |
 | Failure conditions | 失败条件 |
-| Required distinctions | 主题的具体条件与非声明 |
+| Required distinctions | 必须区分的证据状态 |
 | Evidence boundary | 证据边界 |
-| Typed counterexamples for alignment language | 主题的具体条件与非声明 |
+| Typed counterexamples for alignment language | 对齐术语的分类反例 |
 
 **审查规则 / Review:** 本节提供中文阅读而不新增方法运行、Graph 测试或跨存储持久化证据 / This bilingual layer adds no method execution, graph test or cross-store continuity proof
 

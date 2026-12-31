@@ -15,6 +15,22 @@ Reflective Continuum is a standard-library Python reference for versioned graph 
 
 Reflective Continuum 是一个基于 Python 标准库的版本化图存储与有界分析参考实现；它提供 SQLite 图存储（持久化要求已识别的持久库及实际提交/readback，默认 `:memory:` 仅属于当前连接，而命名共享内存 URI 受连接生命周期限制）、同步的 FTS5 词法搜索、节点版本差异、由 PageRank 派生的 Shannon 熵、显式校验、保存点作用域内的写入，以及可选的有界反射钩子；
 
+## Governing knowledge and evidence | 长期知识、规范与证据
+
+- [Engineering specification](SPECIFICATION.md) | 工程规范
+- [ADR index](ADR/INDEX.md) | 长期架构决策与实现边界
+- [Methodology index](METHODOLOGY/INDEX.md) | 测量、解释与证据连续性方法
+- [Evidence baseline](EVIDENCE_BASELINE.md) | 有日期边界的证据基线，不是实时周期状态页
+- [Reproducibility](REPRODUCIBILITY.md) | Git revision / environment / store / fixture / command / result 边界
+- [Release policy](RELEASE_POLICY.md) | 软件出版、归档对象与 later `main` 的边界
+- [Security policy](SECURITY.md) | 安全策略
+- [Long-term maintenance contract](GOVERNANCE/MAINTENANCE.md) | 当前维护规则；不定义图运行时语义
+- [Daily](RESEARCH/daily/) · [Weekly](RESEARCH/weekly/) · [Monthly](RESEARCH/monthly/) | 原生记录（日度／周度／月度）
+- [Historical research and maintenance index](historical-audits/RESEARCH_MAINTENANCE_HISTORY_INDEX.md) | 历史阶段、周期与归属
+- [Historical audit and current retained-period index](historical-audits/INDEX.md) | 独立 A1/A2、D 系列、原目录迁移定位及十二月 AS_OF 记录
+
+The ADR and Methodology indexes are durable current navigation surfaces. Dated evidence/audit records remain point-in-time evidence for their own cutoffs and are not silently promoted into current runtime state.
+
 ## Executable contracts | 可执行合同
 
 ### Storage and search | 存储与搜索
@@ -103,23 +119,9 @@ This repository is not a cognitive system, semantic embedding model, truth engin
 
 ### Versioned longitudinal evidence / 分版本长期研究证据
 
-**中文**：R1／R2 Daily、R3／R4 Weekly 与 R5 Monthly 的身份继续由各自 canonical `RESEARCH/` 记录负责；当前 GPT Native 生产者和历史 Jules 运行不能混合计算成一个执行序列；Graph/store 身份、输入、固定 fixture、Git SHA、实际检查、时间窗口和 BLOCKED／NOT_EXECUTED／PARTIAL 均须跟随阶段展示；历史累计 trace `ingestion.log` 与 `semantic_drift_audit.log` 已由 [合并的 PR #611](https://github.com/lostlight530/reflective-continuum/pull/611) 归档到 `RESEARCH/legacy-logs/`；它们仍不能证明现时 Daily 成功或语义连续性
+**中文**：R1／R2 Daily、R3／R4 Weekly 与 R5 Monthly 的身份继续由各自 canonical `RESEARCH/` 记录负责；当前 GPT Native 生产者和历史 Jules 运行不能混合计算成一个执行序列；Graph/store 身份、输入、固定 fixture、Git SHA、实际检查、时间窗口和 BLOCKED／NOT_EXECUTED／PARTIAL 均须跟随阶段展示；历史累计 trace `ingestion.log` 与 `semantic_drift_audit.log` 已由 [合并的 PR #611](https://github.com/lostlight530/reflective-continuum/pull/611) 归档到 `RESEARCH/legacy-logs/`；根目录另有 12 月 11 日的独立 stdout 镜像（任务局部夹具记录），并非旧累计日志；两类记录均不能证明现时 Daily 成功或语义连续性
 
-**English**: R1/R2 Daily, R3/R4 Weekly and R5 Monthly identities remain with their canonical `RESEARCH/` records. Current GPT Native production and historical Jules runs are not one verified execution sequence. Stage displays need graph/store identity, inputs, fixtures, Git SHA, actual checks, observation window and BLOCKED/NOT_EXECUTED/PARTIAL state. The legacy cumulative `ingestion.log` and `semantic_drift_audit.log` do not establish present-day Daily success or semantic continuity
-
-## Governing knowledge and evidence | 长期知识、规范与证据
-
-- [Engineering specification](SPECIFICATION.md) | 工程规范
-- [ADR index](ADR/INDEX.md) | 长期架构决策与实现边界
-- [Methodology index](METHODOLOGY/INDEX.md) | 测量、解释与证据连续性方法
-- [Evidence baseline](EVIDENCE_BASELINE.md) | 有日期边界的证据基线，不是实时周期状态页
-- [Reproducibility](REPRODUCIBILITY.md) | Git revision / environment / store / fixture / command / result 边界
-- [Release policy](RELEASE_POLICY.md) | 软件出版、归档对象与 later `main` 的边界
-- [Security policy](SECURITY.md) | 安全策略
-- [Long-term maintenance contract](GOVERNANCE/MAINTENANCE.md) | 当前维护规则；不定义图运行时语义
-
-The ADR and Methodology indexes are durable current navigation surfaces. Dated evidence/audit records remain point-in-time evidence for their own cutoffs and are not silently promoted into current runtime state.
-
+**English**: R1/R2 Daily, R3/R4 Weekly and R5 Monthly identities remain with their canonical `RESEARCH/` records. Current GPT Native production and historical Jules runs are not one verified execution sequence. Stage displays need graph/store identity, inputs, fixtures, Git SHA, actual checks, observation window and BLOCKED/NOT_EXECUTED/PARTIAL state. The legacy cumulative traces are retained in [RESEARCH/legacy-logs/](RESEARCH/legacy-logs/); neither they nor the separate [December 11 stdout mirror at the root](ingestion.log), which records a task-local fixture, establish present-day Daily success or semantic continuity
 
 ## Dated periodic evidence routing — 2026-10-28 (historical cutoff)
 
@@ -133,7 +135,7 @@ The earlier dated `Current periodic evidence note` sections below are **historic
 
 ## Preserved historical periodic checkpoints
 
-## Current periodic evidence note — 2026-09-23
+### Current periodic evidence note — 2026-09-23
 
 The repository currently retains September R1/R2 Daily evidence through 2026-09-23 and open month-to-date R5 interpretation surfaces.
 
@@ -152,7 +154,7 @@ EMPTY_GRAPH_OBSERVED
 ```
 
 Current behavior remains governed by implementation and explicit repository contracts.
-## Current periodic evidence note — 2026-09-24
+### Current periodic evidence note — 2026-09-24
 
 The merged A1 review preserves the complete September R1/R2 and Weekly/Monthly evidence history through 2026-09-23. Current main now also retains the 2026-09-24 R1/R2 pair.
 
@@ -171,7 +173,7 @@ R2_EMPTY_TASK_LOCAL_STORE
 Current behavior remains governed by implementation and explicit contracts, not by the existence of periodic reports.
 
 
-## Current periodic evidence note — 2026-10-04 special closeout
+### Current periodic evidence note — 2026-10-04 special closeout
 
 The 2026-W40 R1/R2/R3/R4 sequence supplies a new repository-native calibration for evidence identity without changing executable contracts.
 
