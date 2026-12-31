@@ -20,3 +20,7 @@ Passing named checks with `Nodes=0 / Edges=0` yield `INDETERMINATE_EMPTY_STATE`;
 `ACCEPTED` describes local control flow; `REJECTED_FROM_INGESTION` describes policy/transaction outcome. Neither establishes external truth. Same date or digest does not prove shared persistence; retain path/URI/connection/store identity.
 
 R3/R4 Weekly may inherit or downgrade Daily evidence, never erase it. R5 Monthly closes only after the natural month ends. See the [August ledger](../../historical-audits/03-stage-and-period-audits/2026-08-27--august-through-27--stage-audit.md) and [maintenance contract](../../GOVERNANCE/MAINTENANCE.md).
+
+## 2027 path continuity | 2027 年路径接续
+
+The existing date-based Daily files remain in this directory, with no yearly subdirectory or changed producer identity. The 2026-W53 Weekly record spans 2027-01-01 through 2027-01-03; do not create a second week at the year boundary. December remains tied to its original evidence cutoff until its actual close is recorded. See [January independent archive routing](../../historical-audits/2027-01/README.md) for separate A1/A2 and D-series delivery paths. This navigation does not establish any new Daily execution or period closure.
