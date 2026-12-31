@@ -27,7 +27,7 @@
 | Outputs | 输出 |
 | Failure conditions | 失败条件 |
 | Evidence boundary | 证据边界 |
-| Cross-surface rollback counterexample | 主题的具体条件与非声明 |
+| Cross-surface rollback counterexample | 跨对象回滚反例 |
 
 **审查规则 / Review:** 本节提供中文阅读而不新增方法运行、Graph 测试或跨存储持久化证据 / This bilingual layer adds no method execution, graph test or cross-store continuity proof
 

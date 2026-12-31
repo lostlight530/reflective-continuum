@@ -5,8 +5,6 @@ Current calibration: 2026-10-04
 
 ADR numbering is an identifier sequence. A decision supersedes another only when explicitly stated.
 
-## Decision map
-
 ## 决策身份与执行门禁 / Decision identity and runtime gates
 
 - **存储 / Store:** `ADR-004` 与 `ADR-010` 要求指明 SQLite 连接、路径、存储版本及运行身份，相同 Git SHA 或快照摘要不构成共享 Store 证明 / Matching commits or digests do not prove shared persistence
@@ -16,6 +14,8 @@ ADR numbering is an identifier sequence. A decision supersedes another only when
 
 **性质 / Class:** Bilingual navigation over existing decisions, no ADR supersession, implementation claim, schema change, store migration or historical rewrite / 本次仅增强双语决策导航
 
+
+## Decision map
 
 | ADR | Current architectural meaning | Concrete repository surface |
 |---|---|---|
