@@ -195,3 +195,17 @@ INDEX only. Original bodies/paths unchanged; no A1/A2 additions or new audit cre
 - Tracked transient-artifact inspection: PASS_SCOPED; no confirmed disposable cache, build, temporary or debug path requiring removal under the inspected name/extension rules. The two RESEARCH/legacy-logs files are intentionally retained historical traces per their local README, not disposable logs or new execution evidence. No deletion or rename justified; this is not an inspection of ignored/untracked files on the user's machine.
 - Observed main check runs at the preceding post-merge review: 4 success, 0 skipped, zero failed; skipped is not PASS. Native reruns and local full-suite reproduction not performed by this cloud review.
 - Final cloud delivery / archive-navigation / tracked-artifact disposition: PASS_SCOPED / NO_CHANGE_REQUIRED to underlying content. Original historical PARTIAL, FAILED, BLOCKED, UNKNOWN, NOT_DUE and numeric gates retain their recorded scope and clock. Whole-corpus semantic coverage and original A1/A2 acceptance are not promoted: the local delivery PR recorded IN_PROGRESS, and a complete final coverage receipt has not been established here. No new cadence, schema, scientific claim or historical task credit.
+
+
+## December 2026 retained archive navigation — partial 31 December observation
+
+The [December dated records](2026-12/) are current retained owners, separate from the February–November historical navigation edition above. This navigation is not a new original A1/A2, Native run, D-task, monthly settlement or year-end acceptance.
+
+| Retained owner | Observed scope |
+| --- | --- |
+| [December 31 A1](2026-12/2026-12-31-a1-source-content-review.md) ([#830](https://github.com/lostlight530/reflective-continuum/pull/830)) | Logical Dec 1–30; source read `2026-12-30T16:24:07.426Z`; partial December status, 60 prior Daily R1/R2 paths |
+| [December 31 A2](2026-12/2026-12-31-a2-month-content-review.md) ([#831](https://github.com/lostlight530/reflective-continuum/pull/831)) | Logical Dec 1–31 as-of; source read `2026-12-30T16:26:15.961Z`; original A1 read back before A2; 62 Daily paths, final day partial |
+| [D7](2026-12/2026-12-07-d7-periodic-as-of.md) · [D10](2026-12/2026-12-10-d10-periodic-as-of.md) · [D14](2026-12/2026-12-15-d14-dec01-14-pattern-review.md) | Earlier separate periodic observations: D7/D10 as-of, D14 closed calendar window with runtime unknowns retained |
+| [D20 supplemental](2026-12/2026-12-20-d20-supplemental-as-of.md) · [D28 supplemental](2026-12/2026-12-28-d28-supplemental-as-of.md) · [D30](2026-12/2026-12-30-d30-periodic-as-of.md) | D20/D28 distinct supplemental as-of cuts; D30 source read `2026-12-29T16:14:03.547Z` (Dec 30 Asia/Shanghai), 60/60 original A1/A2 deliveries at that cutoff, not the later Dec31 pair |
+
+For the separate Native owners see [December 31 R1](../RESEARCH/daily/2026-12-31-dehydrated-report.md), [December 31 R2](../RESEARCH/daily/2026-12-31-cortex-selfcheck.md), [W52 R3](../RESEARCH/weekly/2026-W52-alignment-report.md) and [W52 R4](../RESEARCH/weekly/2026-W52-reference-audit.md). Paired document paths, original delivery, and runtime acceptance establish different facts. The retained records leave W53 and natural December open; no final month or year status is established here.
