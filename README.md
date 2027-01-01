@@ -11,7 +11,11 @@ Latest registered checkpoint identified on 2026-12-31 UTC: [v2026.12-20-d20-as-o
 
 Current archival continuation (verified 2027-01-01): [2026 year-end snapshot](https://github.com/lostlight530/reflective-continuum/releases/tag/v2026.12-31-evidence-snapshot) · [Version DOI](https://doi.org/10.5281/zenodo.25826964). The preceding December 20 pointer retains its dated observation scope.
 
-[Open Research / 开放科研](./OPEN_RESEARCH.md) · [Research Template / 科研模板](./RESEARCH_TEMPLATE.md)
+[Public reference map / 双仓参考阅读图](https://lostlight530.github.io/reflective-continuum/) · [Open Research / 开放科研](./OPEN_RESEARCH.md) · [Research Template / 科研模板](./RESEARCH_TEMPLATE.md)
+
+The public homepage presents two independently expandable schematic readers: controlled transitions in Axiom-0 and versioned graph observations in Reflective Continuum. Each links to its own implementation and sources; these schematic graphics are not measured traces or a cross-repository runtime.
+
+公开主页以两个独立可展开的示意阅读区呈现 Axiom-0 受约束转换与 Reflective 版本图谱观测，各自链接实现与来源；示意图不是测量轨迹或跨仓运行时
 
 Reflective Continuum is a standard-library Python reference for versioned graph storage and bounded analysis. It provides SQLite graph storage (durability requires an identified persistent store and observed commit/readback; the default `:memory:` is connection-local and a named shared-memory URI remains lifetime-scoped), synchronized FTS5 lexical search, node-version deltas, PageRank-derived Shannon entropy, explicit validation, savepoint-scoped ingestion, and optional bounded reflection hooks.
 

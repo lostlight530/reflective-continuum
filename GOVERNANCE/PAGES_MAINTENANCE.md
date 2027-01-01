@@ -6,6 +6,8 @@ The only deployed page source is root `index.html`, copied by `.github/workflows
 
 The front page explains **two independent implemented references** in one place: Axiom-0's canonical inputs / numerical contract / guarded local transitions, and Reflective Continuum's versioned SQLite graphs / search / delta / entropy / bounded transactions
 
+The homepage uses two independent native disclosure lanes with schematic SVG drawings and in-page links to each reference's code and specification. The diagrams do not encode real measurements, cross-repository execution or integration. Each lane can be read separately with keyboard input and without JavaScript.
+
 This is a unified **explanation**, not an executed cross-repository integration or shared state machine. The repository's `CODE/**` and `SPECIFICATION.md` remain authoritative for Reflective runtime behavior; Axiom's linked code and specification remain authoritative for Axiom behavior
 
 ## Preserved history
