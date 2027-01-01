@@ -27,6 +27,16 @@ class RepositoryTests(unittest.TestCase):
             self.assertEqual(data["$schema"], "https://json-schema.org/draft/2020-12/schema")
             self.assertFalse(data["additionalProperties"])
 
+    def test_drift_report_schema_requires_exact_version_pair(self):
+        """The documented report contains the ordered from/to version pair."""
+        schema = json.loads((ROOT / "schemas/drift-report.schema.json").read_text(encoding="utf-8"))
+        versions = schema["properties"]["versions"]
+        self.assertEqual(versions["type"], "array")
+        self.assertEqual(versions.get("minItems"), 2)
+        self.assertEqual(len(versions["prefixItems"]), 2)
+        self.assertIs(versions["items"], False)
+        self.assertEqual(versions["prefixItems"], [{"type": "integer", "minimum": 1}] * 2)
+
     def test_actions_use_full_sha(self):
         for path in (ROOT / ".github" / "workflows").glob("*.yml"):
             for line in path.read_text(encoding="utf-8").splitlines():

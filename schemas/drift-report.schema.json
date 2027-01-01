@@ -7,7 +7,7 @@
   "properties": {
     "observed_at": {"type": "string", "format": "date-time"},
     "database": {"type": "string"},
-    "versions": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "items": false},
+    "versions": {"type": "array", "minItems": 2, "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "items": false},
     "structural": {"type": "object"},
     "semantic": {"type": "array"},
     "limitations": {"type": "array", "items": {"type": "string"}}
