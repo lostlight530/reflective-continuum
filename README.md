@@ -104,9 +104,9 @@ Selfcheck separates `checks_passed` (named database/rule checks) from `state_sta
 
 自检输出区分检查结果与被检查状态，空库不再以 `healthy=true` 表达；退出码零只代表具名检查通过，不证明已摄入、来源可信、共享持久化或系统整体健康；FTS5 具名检查采用无 MATCH 的行计数，不验证倒排项完整性或指定词能否实际检索
 
-The commands below are local verification entry points and require SQLite with FTS5. The repository currently has no GitHub Actions workflow that runs Python tests; its workflow deploys the static Pages surface. A Pages deployment is not evidence for runtime behavior, research claims, or document semantics. From the repository root, run:
+The commands below are local verification entry points and require SQLite with FTS5. No GitHub Actions workflow runs the Python runtime suite; the Pages build runs a targeted static reader regression before publishing. A Pages deployment is not evidence for runtime behavior, research claims, or document semantics. From the repository root, run:
 
-以下命令是本地验证入口，并要求 SQLite 支持 FTS5；仓库当前没有运行 Python 测试的 GitHub Actions 工作流；现有 workflow 只部署静态 Pages；Pages 发布不能作为 runtime、研究结论或文档语义的验证证据；在仓库根目录执行：
+以下命令是本地验证入口，并要求 SQLite 支持 FTS5；仓库当前没有运行 Python runtime 测试套件的 GitHub Actions 工作流；Pages 构建在部署前执行静态阅读区的针对性回归检查；Pages 发布不能作为 runtime、研究结论或文档语义的验证证据；在仓库根目录执行：
 
 ```text
 python -m compileall -q CODE tests scope_guard.py
