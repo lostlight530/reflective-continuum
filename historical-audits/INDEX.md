@@ -271,3 +271,7 @@ December [#692](https://github.com/lostlight530/reflective-continuum/pull/692) /
 - [December R5 documentary review](../RESEARCH/monthly/2026-12-cognitive-architecture-review.md) — 31 logical date pairs / 62 native records as of 2026-12-31T06:37:30+00:00 UTC, natural-month closure not asserted.
 
 This new bounded snapshot does not replace the earlier D30 or December31 A1/A2 cutoffs.
+
+## Directory-local navigation
+
+The archive-class directories and retained 2026 month directories contain local navigation pages, separate from original evidence. They identify source and relation records without adding an audit identity. The existing January routing remains the current period entrance; historical files retain their original bodies and cutoffs.
