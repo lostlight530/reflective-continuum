@@ -17,6 +17,7 @@ Calibration: 2026-09-17
 - `MAINTENANCE.md` — canonical public maintenance contract.
 - `INDEPENDENT_REVIEW.md` — reviewer-side interpretation state machine; non-operative and distinct from maintenance delivery.
 - `independent-gpt/README.md` — cold-start recovery and bounded-repair kernel for a memoryless Independent GPT reviewer.
+- [AI use disclosure](../AI_USE_DISCLOSURE.md) — accountable AI-assisted work, distinct producer identities, source and execution evidence; does not grant autonomous approval.
 - `plans/` and `specs/` — retained governance design/specification material in their declared status; not routine maintenance edit targets.
 
 ## Evidence inputs, not maintenance edit targets

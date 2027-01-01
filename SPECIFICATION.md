@@ -34,6 +34,16 @@ It is not a cognitive system, semantic embedding model, truth engine, safety pro
 
 “Liquid”, “gaseous”, “cortex”, “reflection”, “entropy”, “semantic drift”, and “convergence” are project labels whose meaning is limited by the concrete implementation below.
 
+## Machine-readable contract ownership
+
+| Contract | Subject and owner | Evidence boundary |
+| --- | --- | --- |
+| [Signal](schemas/signal.schema.json) | Default JSON input shape consumed by [InsightMorpher](CODE/tasks/insight_morpher.py), with content validation owned by [RuleEngine](CODE/reflective_validator.py) | The schema is a documentary input representation; the runtime rules, configurable content limit, graph version and database checks remain separate |
+| [Process result](schemas/process-result.schema.json) | Public serialized representation of the [CortexObserver ProcessResult](CODE/cortex_observer.py), including acceptance, phase, reflection depth, entropy and reasons | A described result shape is not a persisted-store receipt or proof of rollback |
+| [Drift report](schemas/drift-report.schema.json) | [Version-scoped audit](CODE/tasks/semantic_drift_audit.py) emits an ordered pair of positive version integers `[v1, v2]` and structural/lexical observations | Exactly two version positions are required; shape alone cannot establish measured drift, source truth or query semantics |
+
+The drift-report schema requires both version positions with `minItems: 2` and prohibits extra entries with `items: false`. This describes the existing report shape; no runtime code or database contract changes. The standard-library [repository tests](tests/test_repository.py) check declaration structure and the exact-pair keywords, not general JSON Schema instance conformance. Runtime tasks do not execute a JSON Schema validator. Update a schema when its owning interface materially changes or a verified mismatch requires correction; when asserting instance conformance, record the exact independent validator, schema, input and result.
+
 ## Repository realization map
 
 ### `CODE/continuum_db.py`

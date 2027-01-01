@@ -20,6 +20,8 @@ Reflective Continuum 是一个基于 Python 标准库的版本化图存储与有
 ## Governing knowledge and evidence | 长期知识、规范与证据
 
 - [Engineering specification](SPECIFICATION.md) | 工程规范
+- [Project manifesto](MANIFESTO.md) | 持久研究愿景，非运行时能力或证据权威
+- [AI use disclosure](AI_USE_DISCLOSURE.md) | AI 辅助研究、执行溯源与人工验收边界
 - [ADR index](ADR/INDEX.md) | 长期架构决策与实现边界
 - [Methodology index](METHODOLOGY/INDEX.md) | 测量、解释与证据连续性方法
 - [Evidence baseline](EVIDENCE_BASELINE.md) | 有日期边界的证据基线，不是实时周期状态页
@@ -206,3 +208,10 @@ The durable ADR/Methodology update records the identity boundary. It does not ad
 ## Archived checkpoint — 2026-10-14
 
 [v2026.10-fourteen-day-evidence-checkpoint](https://github.com/lostlight530/reflective-continuum/releases/tag/v2026.10-fourteen-day-evidence-checkpoint) is archived as [10.5281/zenodo.23365567](https://doi.org/10.5281/zenodo.23365567). For the software-family concept DOI, earlier versions and exact-checkpoint citation, see [Release and Archival Policy](RELEASE_POLICY.md).
+
+## Dated commemorative records / 一次性纪念记录
+
+- [2026-10-28 disciplinary study](RESEARCH/CS_COMMEMORATION_2026-10-28_REFLECTIVE_VERIFICATION.md) — independent bilingual static research note
+- [2026-11-30 ChatGPT anniversary reflection](CHATGPT_4TH_ANNIVERSARY.md) — dated commemorative narrative
+
+The references remain point-in-time, non-operative historical context; neither is an R1–R5 execution, a new verification or a recurring maintenance obligation
