@@ -299,3 +299,9 @@ The statements below follow the source path at `0abc7321f17853fcd6874ad81ee98f6f
 **Forward qualification (2026-12-30):** the earlier rollback statement assumes a live savepoint and successful rollback; the current callback interface allows connection-level commits to invalidate that savepoint. The current transaction contract above and ADR-002 specify the applicable boundary. This does not replace the November observation.
 
 **Falsification fixtures (not run here):** compare identical nodes with only an edge relation changed; compare two absent-result FTS5 searches; compare equal-content versions and their digests; inject an exception from a reflector after entering `GASEOUS`, then inspect database and object phase separately. Retain DB URI/path, version, fixture, source SHA, Python/SQLite/FTS5 environment, command and exact output before reporting observed results.
+
+## Directory reading boundaries
+
+[CODE](CODE/) is the Python implementation package; see the directory-local guide for module responsibilities. [Schemas](schemas/) contains machine-readable JSON Schema contracts, with schema-specific roles above. [Tests](tests/) contains executable checks whose names identify their exercised surface. Directory-local guides describe responsibilities without becoming runtime, schema or validation inputs. Use this specification and [reproducibility](REPRODUCIBILITY.md) as their owning reading routes.
+
+[Task wrappers](CODE/tasks/) are caller-oriented adapters for selfcheck, drift audit, fixed-fixture convergence and signal morphing. Their authority remains the exact invocation contract.
