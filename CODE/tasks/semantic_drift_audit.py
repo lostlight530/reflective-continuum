@@ -11,6 +11,9 @@ from CODE.drift_detector import compute_semantic_delta, compute_structural_delta
 def run_audit(db_path: str, queries: list[str], v1: int, v2: int) -> dict:
     if not queries or any(not query.strip() for query in queries):
         raise ValueError("at least one non-empty query is required")
+    if any(isinstance(version, bool) or not isinstance(version, int) or version < 1
+           for version in (v1, v2)):
+        raise ValueError("from/to versions must be positive integers")
     with GraphDB(db_path) as db:
         structural = compute_structural_delta(db.conn, v1, v2)
         semantic = [{"query": query, "top_result_changed": compute_semantic_delta(db.conn, query, v1, v2)} for query in queries]

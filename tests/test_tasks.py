@@ -48,3 +48,23 @@ class TaskTests(unittest.TestCase):
             report = run_audit(uri, ["safety"], 1, 2)
         self.assertEqual(report["database"], uri)
         self.assertEqual(set(Path.cwd().iterdir()), before)
+
+
+    def test_audit_rejects_invalid_versions_before_opening_database(self):
+        for invalid in (0, -1, True, False, 1.5, "1", None):
+            for versions in ((invalid, 2), (1, invalid)):
+                with self.subTest(versions=versions), tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory) / "must-not-open.sqlite"
+                    with self.assertRaisesRegex(ValueError, "positive integers"):
+                        run_audit(str(path), ["safety"], *versions)
+                    self.assertFalse(path.exists(), "invalid versions must not open or create a store")
+
+    def test_audit_retains_explicit_positive_version_order(self):
+        uri = "file:reflective_audit_order_test?mode=memory&cache=shared"
+        with GraphDB(uri) as db:
+            db.insert_node("a", "safety old", 1)
+            db.insert_node("a", "safety new", 2)
+            for versions in ((1, 2), (2, 1), (2, 2)):
+                with self.subTest(versions=versions):
+                    report = run_audit(uri, ["safety"], *versions)
+                    self.assertEqual(report["versions"], list(versions))
