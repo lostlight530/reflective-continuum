@@ -1,0 +1,40 @@
+name: Verify Reflective reference contracts
+
+on:
+  pull_request:
+    paths:
+      - 'CODE/**'
+      - 'schemas/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'scope_guard.py'
+      - '.github/workflows/verify-reference-contracts.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'CODE/**'
+      - 'schemas/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'scope_guard.py'
+      - '.github/workflows/verify-reference-contracts.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify reference implementation using local fixtures
+        env:
+          TMPDIR: ${{ runner.temp }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 --version
+          python3 -c 'import sys; assert sys.version_info >= (3, 12)'
+          python3 -m unittest discover -v
