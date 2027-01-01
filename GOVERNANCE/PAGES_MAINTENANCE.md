@@ -19,6 +19,6 @@ This is a unified **explanation**, not an executed cross-repository integration 
 
 ## Frontend release checklist
 
-Review independent-runtime language, clear Chinese title/section navigation, bilingual switching, no displayed Chinese `U+3002`, all internal anchors, 390px/mobile long content and Pages deployment. Tests of SQLite Python are separate from this static page's visual checks
+The existing Pages build runs `python3 -m unittest tests.test_repository.PagesReaderTests` on relevant pull requests and before main packaging; PRs cannot deploy. This regression verifies two native disclosures, bilingual routes, distinct valid anchors, source links, absence of the simulated boot, and linked maintenance text. It does not execute either runtime. Review independent-runtime language, clear Chinese title/section navigation, bilingual switching, no displayed Chinese `U+3002`, all internal anchors, 390px/mobile long content and Pages deployment. Tests of SQLite Python are separate from this static page's visual checks
 
 Previous scope: [PR #609](https://github.com/lostlight530/reflective-continuum/pull/609)
