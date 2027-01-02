@@ -141,3 +141,18 @@ Archive the retained 2026 evidence segment at the actual cutoff, preserving orig
 ## BOUNDARY_CHECK
 
 `MONTH_OPEN / W53_WEEK_IN_PROGRESS / NO_WEEKLY_CLOSURE / 2026_ARCHIVE_SEGMENT_SEALED_AS_OF`. The 2026 archive snapshot is bounded to the actual observation, not a declaration of completed natural December or full W53.
+
+
+## Post-boundary December settlement — 2027-01-03
+
+**Current calendar disposition (separate from the original Dec31 AS_OF header above):**
+
+- Logical month: 2026-12 Asia/Shanghai, interval ended 2027-01-01 00:00 +08:00 (2026-12-31T16:00Z). Actual post-boundary documentary review 2027-01-02T16:12:17.674Z, fixed current main `8654665194a57fc97173c62966262e8353adb787`.
+- Month Closure Status: CLOSED (calendar and retained documentary inventory)
+- Task Status: PARTIAL_DOCUMENTARY_MONTHLY_REVIEW / NO_SCIENTIFIC_PROMOTION. Original AS_OF observation time, partial final-day status, prior producer identities, and missing historical execution states above remain unchanged.
+- Daily coverage: 31/31 logical dates, 62/62 recorded daily blob identities in the original AS_OF table match the exact current tree, with no missing or changed owner. Original bodies are pinned in the preserved table; this comparison does not re-run them.
+- Weekly coverage: W49–W52 8/8 retained weekly source blob identities match current tree; W53 portion Dec28–31 stays at its own prior AS_OF cutoff. Whole ISO W53 not yet due (ends Jan4 00:00 +08:00); do not promote the December slice into full weekly closure.
+
+**Final-day classification:** Dec31 R1 source ingestion 2 nodes/1 edge, rejected empty input preserved, and R2 independently opened a fresh empty memory connection, INDETERMINATE_EMPTY_STATE, not proof of health or shared persistence. Cross-day operational drift remains NOT_COMPUTED.
+
+**Remaining scientific and observation boundaries:** the final day has a retained original documentary delivery, but completeness of the unobserved remainder of Dec31 is UNKNOWN / NOT_OBSERVED_AT_ORIGINAL_CUTOFF. No new December data are inferred from later January reports, no raw historical command or external validation is reconstructed, and no original calendar or scientific gap becomes a success. This closure follows the existing natural-month and final-date-retention contract; it is a post-boundary inventory decision, not a full-month operational measurement or scientific certificate. No historical Daily/Weekly bytes or original AS_OF wording altered.
