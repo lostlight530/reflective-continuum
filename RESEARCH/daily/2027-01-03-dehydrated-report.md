@@ -1,10 +1,10 @@
-# Dehydrated Report — 2027-01-03 / Commit versus rolled-back mutation
+# R1 — 2027-01-03 / Commit versus rolled-back mutation
 
-Logical date 2027-01-03 Asia/Shanghai. Fixed source `44aa53cd79bcdd9c98de7816344a00322e749eb7`; same executed local isolated in-memory GraphDB probe as [R1](2027-01-03-cortex-selfcheck.md), 2027-01-02T16:04:00Z; one experimental lineage, not independent replication.
+Logical date 2027-01-03 Asia/Shanghai. Fixed source `44aa53cd79bcdd9c98de7816344a00322e749eb7`; same executed local isolated in-memory GraphDB probe as [R2](2027-01-03-cortex-selfcheck.md), 2027-01-02T16:04:00Z; one experimental lineage, not independent replication.
 
-## R2 bounded versioned comparison
+## R1 bounded versioned comparison
 
-After R1 rollback, compute_structural_delta(version1, version2) was {"added":[],"removed":[],"modified":[]}. Then commit a='other' version2, leaving version1 as a='amber'. The observed results:
+After the paired R2-documented rollback probe, compute_structural_delta(version1, version2) was {"added":[],"removed":[],"modified":[]}. Then commit a='other' version2, leaving version1 as a='amber'. The observed results:
 
 | Observable | After failed transaction | After committed update |
 |---|---|---|
@@ -17,4 +17,10 @@ compute_semantic_delta(g.conn,'amber',1,2) returned true only after committed up
 
 ## Limitations and disposition
 
-All assertions passed process exit 0. No actual cross-day production database, longitudinal source comparison, or independent external science validation. Preserve previous R1/R2 records; no monthly or weekly closure. Native R2 is not an independent A2 audit. No software change proposed because these narrowly constructed outcomes agree with present contract.
+All assertions passed process exit 0. No actual cross-day production database, longitudinal source comparison, or independent external science validation. Preserve previous R1/R2 records; no monthly or weekly closure. Native R1 is not an independent A1 audit. No software change proposed because these narrowly constructed outcomes agree with present contract.
+
+## Forward role correction — 2027-01-03
+
+Original [PR #854](https://github.com/lostlight530/reflective-continuum/pull/854) reversed the role labels relative to the canonical owner paths; this dehydrated ingestion/analysis owner is R1, and the paired cortex checker is R2. The experiment is unchanged and its shared lineage remains one controlled fixture. See exact original merge and prior dated pairs for historical custody.
+
+The original [A2 #856](https://github.com/lostlight530/reflective-continuum/pull/856) remains at its original fixed acquisition: its shared-lineage assertion is unchanged, and its two source-path/blob rows identify the earlier accepted revision, not these corrected documentary blobs. No original A1/A2 record is rewritten.
