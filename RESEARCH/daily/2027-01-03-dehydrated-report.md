@@ -22,3 +22,5 @@ All assertions passed process exit 0. No actual cross-day production database, l
 ## Forward role correction — 2027-01-03
 
 Original [PR #854](https://github.com/lostlight530/reflective-continuum/pull/854) reversed the role labels relative to the canonical owner paths; this dehydrated ingestion/analysis owner is R1, and the paired cortex checker is R2. The experiment is unchanged and its shared lineage remains one controlled fixture. See exact original merge and prior dated pairs for historical custody.
+
+The original [A2 #856](https://github.com/lostlight530/reflective-continuum/pull/856) remains at its original fixed acquisition: its shared-lineage assertion is unchanged, and its two source-path/blob rows identify the earlier accepted revision, not these corrected documentary blobs. No original A1/A2 record is rewritten.

@@ -25,3 +25,5 @@ Status: PARTIAL bounded local checks; full repo suite not executed in this proce
 ## Forward role correction — 2027-01-03
 
 Original [PR #854](https://github.com/lostlight530/reflective-continuum/pull/854) labeled this checker R1 and its paired ingestion/dehydrated report R2. The current native owner contract and Dec31/Jan1/Jan2 retained pairs identify cortex-selfcheck as R2 and dehydrated-report as R1. This correction changes role labels only; source revision, run scope, observations, and exact computed values remain as originally delivered.
+
+The original [A2 #856](https://github.com/lostlight530/reflective-continuum/pull/856) remains at its original fixed acquisition: its shared-lineage assertion is unchanged, and its two source-path/blob rows identify the earlier accepted revision, not these corrected documentary blobs. No original A1/A2 record is rewritten.
