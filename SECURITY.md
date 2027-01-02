@@ -3,7 +3,7 @@
 
 Security fixes target current `main`. Historical research is a separately owned record and may not receive retroactive correction.
 
-Report suspected vulnerabilities through GitHub private vulnerability reporting when available, otherwise through the repository owner’s private GitHub profile contact route. Include commit/path, prerequisites, minimal reproduction, impact, and mitigation. Remove credentials and unnecessary personal or database content. Do not open a public exploit issue.
+Report suspected vulnerabilities through [GitHub Private Vulnerability Reporting](https://github.com/lostlight530/reflective-continuum/security/advisories/new) when available, otherwise through the repository owner’s private GitHub profile contact route. Include commit/path, prerequisites, minimal reproduction, impact, and mitigation. Remove credentials and unnecessary personal or database content. Do not open a public exploit issue.
 
 Maintainers should acknowledge within 7 days and provide triage status within 14 days when capacity permits; these are targets, not guarantees.
 
